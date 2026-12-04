@@ -10,15 +10,15 @@ const projects = {
   theroof: {
     title: "THE ROOF",
     role: "COMMUNICATION & IDENTITÉ ÉVÉNEMENTIELLE · MONS · 2026",
-    description: "Accompagnement d’un projet événementiel dédié aux musiques électroniques. Travail sur la stratégie de marque, la direction artistique, les prises de parole et les contenus qui donnent le ton aux événements.",
-    tags: ["Brand strategy", "Direction artistique", "Social media", "Événementiel"],
+    description: "Accompagnement d’un concept événementiel à la croisée de l’électro et du sport, avec des formats Rave & Run et des Open Air. Travail sur la stratégie de marque, la direction artistique, les prises de parole et les contenus de promotion.",
+    tags: ["Rave & Run", "Open Air", "Électro & sport", "Communication"],
     images: ["the-roof-logo.png"]
   },
   conception: {
     title: "LA CONCEPTION",
     role: "COMMUNICATION & OPERATIONS · BRUXELLES · AVRIL 2025",
-    description: "Un événement mode imaginé et coordonné de la communication à l’accueil du public. Le projet a réuni plus de 200 visiteurs, 30 mannequins et 9 créateurs.",
-    tags: ["Communication", "Production", "Coordination", "Mode"],
+    description: "Un événement qui fait dialoguer mode et musique, imaginé et coordonné de la communication à l’accueil du public. Le projet a réuni plus de 200 visiteurs, 30 mannequins et 9 créateurs.",
+    tags: ["Mode", "Musique", "Communication", "Production"],
     images: ["conception-01.jpg", "conception-02.jpg", "conception-03.jpg"]
   },
   chanteole: {
@@ -31,8 +31,8 @@ const projects = {
   dansaert: {
     title: "DANSAERT ATHLETICS",
     role: "VENTE & RELATION CLIENT · BRUXELLES",
-    description: "Une expérience en boutique qui m’a appris à écouter, conseiller et m’adapter à des profils de clients différents, avec le sens du service et du détail.",
-    tags: ["Relation client", "Conseil", "Retail"],
+    description: "Au sein de cette salle de sport, je participe à la vie de la structure, au contact des membres, mais aussi à sa communication au quotidien, notamment à travers la création et la publication de stories.",
+    tags: ["Salle de sport", "Communication", "Stories", "Réseaux sociaux"],
     images: ["dansaert-01.jpg"]
   }
 };
@@ -68,7 +68,12 @@ function openProject(key) {
     img.alt = `${project.title} — visuel ${index + 1}`;
     img.loading = "lazy";
     img.decoding = "async";
-    img.onerror = () => img.remove();
+    img.onerror = () => {
+      const missing = document.createElement("div");
+      missing.className = "media-missing";
+      missing.textContent = `Fichier introuvable : ${filename}`;
+      img.replaceWith(missing);
+    };
     gallery.append(img);
   });
   modal.classList.add("is-open");

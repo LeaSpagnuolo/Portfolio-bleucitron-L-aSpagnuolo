@@ -198,3 +198,72 @@ body{background:var(--paper)}
  .star-stamp-large{width:175px;left:25%;top:23%}
  .collage-caption{font-size:8px}
 }
+
+
+/* ─── Galeries projets : respecter le ratio réel de chaque média ─── */
+.modal-panel{width:min(1040px,100%);padding:clamp(24px,4vw,48px)}
+.modal-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:center;
+  margin-top:32px;
+}
+.modal-gallery img{
+  display:block;
+  width:100%;
+  height:auto !important;
+  max-height:620px;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center;
+  background:transparent;
+  filter:grayscale(1);
+  transition:filter .35s ease,transform .35s ease;
+}
+.modal-gallery img:hover{filter:grayscale(0);transform:translateY(-3px)}
+/* Aucun recadrage artificiel : une image seule occupe une largeur maîtrisée. */
+.modal-gallery img:only-child{
+  grid-column:1 / -1;
+  justify-self:center;
+  width:auto;
+  max-width:min(100%,760px);
+  max-height:72vh;
+  object-fit:contain !important;
+  background:transparent;
+}
+.gallery-thero img:only-child{
+  width:min(100%,440px);
+  max-height:55vh;
+}
+.gallery-chanteole img:only-child{
+  width:auto;
+  max-width:min(100%,420px);
+  max-height:76vh;
+  aspect-ratio:auto !important;
+}
+.media-missing{
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  border:1px dashed var(--blue);
+  background:var(--butter);
+  color:var(--blue);
+  font:11px var(--mono);
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+ .modal-panel{padding:28px 20px}
+ .modal-gallery{grid-template-columns:1fr;gap:14px}
+ .modal-gallery img,.modal-gallery img:only-child{
+   grid-column:1;
+   width:auto;
+   max-width:100%;
+   max-height:70vh;
+   justify-self:center;
+ }
+ .gallery-chanteole img:only-child{max-width:100%;max-height:76vh}
+}

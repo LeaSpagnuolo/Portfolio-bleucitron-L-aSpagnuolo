@@ -30,10 +30,10 @@ Cela représente 12 médias au total, en comptant les deux photos de la Hero et 
 ### Formats et cadrage
 
 - Les images de la Hero sont cadrées en paysage/portrait dans les cadres du montage. Le site utilise `object-fit: cover` pour remplir les cadres sans déformer les photos.
-- Les galeries de projets s'adaptent au nombre de visuels disponibles.
+- Les galeries de projets s'adaptent au nombre de visuels disponibles et conservent le ratio natif de chaque image : aucun recadrage forcé.
 - Chant d’Éole conserve son format vertical 9:16 et s'affiche sans recadrage destructeur.
 - Le logo de The Roof est affiché sur un fond neutre, sans être étiré.
-- Les photos sont en noir et blanc au repos et passent en couleur au survol (sur mobile, elles restent lisibles en noir et blanc).
+- Les photos sont en noir et blanc au repos et passent en couleur au survol. Les cadres suivent les proportions des fichiers ; les photos verticales restent verticales et les paysages restent en paysage.
 
 Tu peux utiliser `.png`, `.jpg` ou `.webp`, mais si tu changes un nom ou une extension, il faudra aussi modifier le nom correspondant dans `script.js` ou dans `index.html`.
 
