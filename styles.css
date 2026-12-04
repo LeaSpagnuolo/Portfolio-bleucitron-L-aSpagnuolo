@@ -267,3 +267,61 @@ body{background:var(--paper)}
  }
  .gallery-chanteole img:only-child{max-width:100%;max-height:76vh}
 }
+
+
+/* ─── Fiches expériences : texte et images pensés comme une composition ─── */
+.modal-panel{
+  display:grid;
+  grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);
+  column-gap:clamp(24px,4vw,48px);
+  align-items:center;
+}
+.modal-copy{grid-column:1;grid-row:1;min-width:0}
+.modal-gallery{
+  grid-column:2;grid-row:1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-content:center;
+  align-items:center;
+  min-width:0;
+  margin-top:0;
+}
+.modal-gallery img{
+  width:100%;
+  height:auto !important;
+  max-height:430px;
+  object-fit:contain !important;
+  background:transparent;
+}
+.modal-gallery img:only-child{
+  grid-column:1 / -1;
+  justify-self:center;
+  width:auto;
+  max-width:100%;
+  max-height:68vh;
+}
+/* Photo verticale unique : elle accompagne le texte sur toute sa hauteur. */
+.gallery-dansaert img:only-child,
+.gallery-chanteole img:only-child{
+  width:auto;
+  max-width:100%;
+  max-height:68vh;
+  justify-self:center;
+}
+.gallery-thero img:only-child{
+  width:min(100%,360px);
+  max-height:48vh;
+}
+.gallery-ardentes img{max-height:250px}
+.gallery-conception img{max-height:300px}
+.modal-footnote{grid-column:1 / -1;grid-row:2;margin-top:24px}
+@media(max-width:700px){
+  .modal-panel{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .modal-copy{width:100%}
+  .modal-gallery{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+  .modal-gallery img{max-height:360px}
+  .gallery-dansaert img:only-child,
+  .gallery-chanteole img:only-child{max-height:65vh}
+  .modal-footnote{margin-top:14px}
+}
