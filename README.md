@@ -1,52 +1,59 @@
 # Portfolio — Léa Spagnuolo / Bleu Citron
 
-Site statique prêt pour GitHub Pages.
+Site statique prêt à être déposé à la racine du repository GitHub existant.
 
-## Structure à conserver
+## Structure
 
 - `index.html` : contenu du portfolio
-- `styles.css` : identité visuelle et responsive
+- `styles.css` : identité visuelle, textures et mise en page responsive
 - `script.js` : interactions et fiches détaillées des expériences
 - `assets/CV_Lea_Spagnuolo.pdf` : CV téléchargeable
-- `assets/media/` : photos et logo des projets à ajouter
+- `assets/` : les deux images de la Hero
+- `assets/media/` : photos et logo des projets
 
-## Comment ajouter tes médias
+## Médias à déposer
 
-1. Ouvre `assets/media/`.
-2. Dépose les fichiers originaux dans ce dossier.
-3. Renomme-les exactement avec les noms ci-dessous (minuscules, sans accents, sans espaces).
-4. Tu peux ajouter les médias plus tard : les fiches restent cliquables même sans galerie complète.
+Conserver exactement ces noms de fichiers (minuscules, sans accents, sans espaces).
 
-### Noms des fichiers
+| Emplacement | Nom du fichier | Utilisation |
+|---|---|---|
+| `assets/` | `lea-festival.jpg` | Hero — photo principale |
+| `assets/` | `interview-event.jpg` | Hero — deuxième photo |
+| `assets/media/` | `the-roof-logo.png` | The Roof — logo uniquement |
+| `assets/media/` | `ardentes-01.jpg` à `ardentes-04.jpg` | Les Ardentes — 4 photos |
+| `assets/media/` | `conception-01.jpg` à `conception-03.jpg` | La Conception — 3 photos |
+| `assets/media/` | `chant-eole-01.jpg` | Chant d’Éole — photo verticale 9:16 |
+| `assets/media/` | `dansaert-01.jpg` | Dansaert Athletics — 1 photo |
 
-| Projet | Fichiers à utiliser |
-|---|---|
-| Les Ardentes | `ardentes-01.jpg`, `ardentes-02.jpg`, `ardentes-03.jpg` |
-| The Roof | `the-roof-logo.png` |
-| La Conception | `conception-01.jpg`, `conception-02.jpg`, `conception-03.jpg` |
-| Chant d’Éole | `chant-eole-01.jpg` |
-| Dansaert Athletics | `dansaert-01.jpg`, `dansaert-02.jpg` |
+Cela représente 12 médias au total, en comptant les deux photos de la Hero et le logo de The Roof.
 
-**The Roof** : comme le projet est encore en conception, un logo suffit pour le moment. Pas besoin d'ajouter de fausses photos d'événement.
+### Formats et cadrage
 
-**Chant d’Éole** : une seule photo, c'est très bien. On ne va pas remplir artificiellement la galerie.
+- Les images de la Hero sont cadrées en paysage/portrait dans les cadres du montage. Le site utilise `object-fit: cover` pour remplir les cadres sans déformer les photos.
+- Les galeries de projets s'adaptent au nombre de visuels disponibles.
+- Chant d’Éole conserve son format vertical 9:16 et s'affiche sans recadrage destructeur.
+- Le logo de The Roof est affiché sur un fond neutre, sans être étiré.
+- Les photos sont en noir et blanc au repos et passent en couleur au survol (sur mobile, elles restent lisibles en noir et blanc).
 
-Tu peux utiliser `.png`, `.jpg` ou `.webp`, mais si tu changes le nom ou l'extension, il faudra aussi modifier le nom correspondant dans `script.js`.
+Tu peux utiliser `.png`, `.jpg` ou `.webp`, mais si tu changes un nom ou une extension, il faudra aussi modifier le nom correspondant dans `script.js` ou dans `index.html`.
 
-### Autres médias
-- Vidéos : ajoute-les plus tard dans `assets/media/`, par exemple `ardentes-recap.mp4`. Il faudra les intégrer à la fiche concernée.
-- Affiches / logos : ajoute-les avec un nom clair et envoie-les-moi pour les intégrer proprement.
+## Identité visuelle
+
+La direction graphique repose sur le bleu électrique, le jaune acide et le vert citron pastel, avec :
+- une trame de points de densité variable ;
+- des étoiles graphiques à cinq branches, tramées (pas des pictogrammes décoratifs) ;
+- une texture légère de grain imprimé ;
+- des compositions asymétriques et des aplats francs.
 
 ## Mise en ligne sur GitHub
 
-1. Crée un nouveau repository (par exemple `portfolio-bleu-citron`).
-2. Ajoute le contenu du dossier `bleu_citron_portfolio` à la racine du repository.
-3. Dans **Settings → Pages**, choisis **Deploy from a branch**, puis `main` et `/ (root)`.
-4. Enregistre. GitHub Pages publiera le site.
+1. Dépose le contenu de ce dossier à la racine de ton repository existant.
+2. Dans **Settings → Pages**, vérifie que la publication se fait depuis la branche `main` et le dossier `/ (root)`.
+3. Enregistre. GitHub Pages publiera le site.
 
-## À vérifier avant envoi
-- Remplacer les photos provisoires de la page d'accueil par les photos originales en meilleure qualité.
-- Vérifier les dates et intitulés des expériences.
-- Ajouter les liens exacts vers tes profils LinkedIn / Instagram si tu veux les afficher.
+## À vérifier avant publication
 
-Les photos sont en noir et blanc et passent en couleur au survol.
+- Remplacer les deux photos provisoires de la Hero par les photos originales si tu en as de meilleures.
+- Ajouter les médias de projets dans `assets/media/` avec les noms exacts ci-dessus.
+- Vérifier les dates, intitulés et coordonnées.
+- Remplacer le lien LinkedIn générique par ton URL exacte.

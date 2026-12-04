@@ -5,7 +5,7 @@ const projects = {
     role: "STAGE — COMMUNICATION & CONTENT · LIÈGE · JANVIER À JUILLET 2026",
     description: "Au Camping des Ardentes, j’ai participé à la communication d’une expérience à part entière du festival. Community management, création de contenus, coordination et réflexion autour de l’expérience festivaliers : un stage très terrain, au rythme du festival.",
     tags: ["Community management", "Création de contenu", "Festival", "Coordination"],
-    images: ["ardentes-01.jpg", "ardentes-02.jpg", "ardentes-03.jpg"]
+    images: ["ardentes-01.jpg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.jpg"]
   },
   theroof: {
     title: "THE ROOF",
@@ -33,7 +33,7 @@ const projects = {
     role: "VENTE & RELATION CLIENT · BRUXELLES",
     description: "Une expérience en boutique qui m’a appris à écouter, conseiller et m’adapter à des profils de clients différents, avec le sens du service et du détail.",
     tags: ["Relation client", "Conseil", "Retail"],
-    images: ["dansaert-01.jpg", "dansaert-02.jpg"]
+    images: ["dansaert-01.jpg"]
   }
 };
 
@@ -60,11 +60,14 @@ function openProject(key) {
     return span;
   }));
   gallery.replaceChildren();
-  project.images.forEach((filename) => {
+  gallery.dataset.count = String(project.images.length);
+  gallery.className = `modal-gallery gallery-${key}`;
+  project.images.forEach((filename, index) => {
     const img = document.createElement("img");
     img.src = `assets/media/${filename}`;
-    img.alt = `${project.title} — photographie`;
+    img.alt = `${project.title} — visuel ${index + 1}`;
     img.loading = "lazy";
+    img.decoding = "async";
     img.onerror = () => img.remove();
     gallery.append(img);
   });

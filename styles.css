@@ -33,3 +33,122 @@ body.modal-open{overflow:hidden}
 /* Ajustement de la palette : citron vert pastel */
 .intro-band,.toolbox{background:var(--butter)}
 .project-modal .modal-tags span{background:var(--acid)}
+
+
+/* ─── Direction artistique : trame imprimée, étoiles tramées, compositions franches ─── */
+:root{
+  --blue:#1739e8;
+  --blue2:#0826c8;
+  --acid:#eaff00;
+  --butter:#e8f5a5;
+  --paper:#fffef7;
+  --pink:#d41468;
+}
+body{background:var(--paper)}
+.grain{opacity:.075;mix-blend-mode:multiply}
+.hero{isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.19;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1.35px);
+  background-size:11px 11px;
+  mask-image:linear-gradient(135deg,transparent 18%,#000 55%,transparent 86%);
+}
+.hero::after{
+  content:"";position:absolute;right:-110px;top:10%;width:390px;height:390px;z-index:-1;
+  background-image:radial-gradient(circle,var(--acid) 1.5px,transparent 1.8px);
+  background-size:9px 9px;border-radius:50%;opacity:.22;
+  mask-image:radial-gradient(circle,#000 5%,transparent 72%);
+}
+.hero h1{max-width:820px}
+.hero-visual{isolation:isolate}
+.photo{border:8px solid var(--paper);box-shadow:9px 10px 0 var(--ink)}
+.photo-main{width:58%;height:70%;top:9%;left:10%;transform:rotate(-4deg)}
+.photo-small{width:43%;height:40%;right:1%;bottom:7%;transform:rotate(6deg)}
+.photo img{object-position:center}
+.star-stamp{
+  position:absolute;display:block;width:130px;aspect-ratio:1;z-index:4;
+  clip-path:polygon(50% 0%,61% 34%,98% 20%,75% 51%,100% 78%,63% 70%,50% 100%,37% 70%,0 78%,25% 51%,2% 20%,39% 34%);
+  background-color:var(--acid);
+  background-image:radial-gradient(circle,var(--blue) 1.15px,transparent 1.45px);
+  background-size:7px 7px;
+  filter:drop-shadow(5px 5px 0 rgba(0,0,0,.18));
+}
+.star-stamp-hero{right:3%;top:1%;width:120px;transform:rotate(12deg)}
+.sticker{border-radius:0;clip-path:polygon(7% 0,93% 5%,100% 92%,8% 100%,0 12%);padding:17px 18px;box-shadow:4px 5px 0 var(--ink)}
+.halftone{width:260px;height:260px;right:-1%;bottom:-2%;background-image:radial-gradient(var(--acid) 1.6px,transparent 1.8px);background-size:8px 8px;opacity:.9}
+.dot-cloud{position:absolute;left:-4%;top:24%;width:170px;height:220px;z-index:-1;opacity:.75;
+  background-image:radial-gradient(circle,var(--acid) 1.5px,transparent 1.8px);background-size:9px 9px;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 70%)}
+.intro-band{position:relative;overflow:hidden}
+.intro-band::after,.toolbox::after{
+  content:"";position:absolute;right:-70px;top:80px;width:240px;height:240px;pointer-events:none;opacity:.25;
+  background-image:radial-gradient(circle,var(--blue) 1.5px,transparent 1.8px);background-size:9px 9px;
+  mask-image:radial-gradient(circle,#000 8%,transparent 72%)
+}
+.band-grid,.toolbox>*{position:relative;z-index:1}
+.ticker{position:relative}
+.production{position:relative;overflow:hidden}
+.production::before{
+  content:"";position:absolute;right:-90px;top:260px;width:260px;height:260px;opacity:.35;pointer-events:none;
+  background-image:radial-gradient(circle,var(--blue) 1.2px,transparent 1.6px);background-size:9px 9px;
+  mask-image:radial-gradient(circle,#000 8%,transparent 70%)
+}
+.experience{position:relative}
+.experience-clickable::after{content:"";position:absolute;right:58px;top:50%;width:7px;height:7px;background:var(--acid);border-radius:50%;opacity:0;transition:opacity .2s}
+.experience-clickable:hover::after{opacity:1}
+.graphic-collage{min-height:560px;position:relative;overflow:hidden;background:var(--acid);border:1px solid var(--ink)}
+.graphic-collage::before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(circle,var(--blue) 1.25px,transparent 1.55px);background-size:10px 10px;mask-image:radial-gradient(ellipse at 60% 48%,#000 4%,transparent 73%)}
+.collage-orbit{position:absolute;width:420px;height:420px;border:1px solid var(--blue);border-radius:50%;left:4%;top:8%;transform:rotate(-22deg)}
+.collage-orbit::before,.collage-orbit::after{content:"";position:absolute;inset:22px;border:1px dashed var(--blue);border-radius:50%}
+.collage-orbit::after{inset:60px;border-style:solid}
+.star-stamp-large{width:260px;left:34%;top:20%;transform:rotate(-13deg);background-color:var(--blue);background-image:radial-gradient(circle,var(--acid) 1.3px,transparent 1.6px);background-size:8px 8px}
+.collage-word{position:absolute;right:5%;top:8%;font-size:clamp(54px,7vw,100px);font-weight:700;letter-spacing:-.1em;line-height:.77;color:var(--blue);transform:rotate(5deg);z-index:2}
+.collage-word em{font-style:normal;color:var(--paper)}
+.collage-dotfield{position:absolute;left:2%;bottom:10%;width:170px;height:140px;background-image:radial-gradient(circle,var(--blue) 2px,transparent 2.5px);background-size:12px 12px;mask-image:radial-gradient(ellipse,#000 5%,transparent 70%)}
+.collage-caption{left:18px;bottom:18px;color:var(--blue);z-index:3}
+.first-act{position:relative;overflow:hidden}
+.first-act::after{content:"";position:absolute;left:-100px;top:10%;width:260px;height:260px;background-image:radial-gradient(circle,#fff 1.5px,transparent 1.8px);background-size:9px 9px;opacity:.2;mask-image:radial-gradient(circle,#000 10%,transparent 70%);pointer-events:none}
+.toolbox{position:relative;overflow:hidden}
+.toolbox::after{top:auto;bottom:-80px;right:-55px;width:300px;height:300px;opacity:.32}
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:-80px;top:18%;width:250px;height:250px;opacity:.25;background-image:radial-gradient(circle,var(--blue) 1.4px,transparent 1.7px);background-size:9px 9px;mask-image:radial-gradient(circle,#000 8%,transparent 70%);pointer-events:none}
+.contact-star{width:82px;height:82px;right:15px;top:-43px;background-color:var(--blue);background-image:radial-gradient(circle,var(--acid) 1.2px,transparent 1.5px);background-size:7px 7px}
+.modal-panel{border:0;box-shadow:10px 10px 0 var(--ink);outline:2px solid var(--acid);outline-offset:-10px}
+.modal-panel::before{content:"";position:absolute;right:0;top:0;width:125px;height:125px;opacity:.22;pointer-events:none;background-image:radial-gradient(circle,var(--blue) 1.5px,transparent 1.8px);background-size:8px 8px;mask-image:radial-gradient(circle,#000 8%,transparent 72%)}
+.modal-gallery{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.modal-gallery img{grid-column:span 4;height:230px;object-fit:cover;background:var(--butter)}
+.modal-gallery img:nth-child(1):nth-last-child(4),
+.modal-gallery img:nth-child(2):nth-last-child(3){grid-column:span 6;height:260px}
+.modal-gallery img:only-child{grid-column:3/span 8;height:auto;max-height:72vh;aspect-ratio:9/16;object-fit:contain;background:var(--ink)}
+.gallery-theroof img:only-child{aspect-ratio:1/1;max-width:360px;justify-self:center;background:transparent}
+.gallery-chanteole img:only-child{grid-column:4/span 6}
+.modal-gallery img:hover{transform:scale(1.015)}
+.modal-footnote{letter-spacing:.08em}
+@media(max-width:800px){
+ .hero::after{width:250px;height:250px;right:-90px;top:25%}
+ .star-stamp-hero{width:82px;right:1%;top:0}
+ .photo{border-width:6px}
+ .graphic-collage{min-height:430px}
+ .collage-orbit{width:330px;height:330px;left:-2%;top:12%}
+ .star-stamp-large{width:190px;left:28%;top:26%}
+ .collage-word{font-size:clamp(58px,13vw,90px);right:4%}
+ .modal-gallery img{grid-column:span 6;height:190px}
+ .modal-gallery img:nth-child(3):last-child{grid-column:span 12}
+ .modal-gallery img:only-child{grid-column:2/span 10;height:auto}
+ .gallery-chanteole img:only-child{grid-column:3/span 8}
+}
+@media(max-width:430px){
+ .hero-visual{height:370px}
+ .photo-main{width:62%;height:68%;left:10%}
+ .photo-small{width:44%;height:38%;right:0;bottom:5%}
+ .star-stamp-hero{width:66px}
+ .graphic-collage{min-height:350px}
+ .collage-orbit{width:270px;height:270px;left:-12%;top:15%}
+ .star-stamp-large{width:145px;left:25%;top:27%}
+ .collage-word{font-size:56px;top:8%}
+ .collage-caption{font-size:8px}
+ .modal-gallery{gap:7px}
+ .modal-gallery img{height:150px}
+ .modal-gallery img:only-child{grid-column:1/span 12}
+ .gallery-chanteole img:only-child{grid-column:2/span 10}
+}
