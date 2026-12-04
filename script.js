@@ -12,7 +12,7 @@ const projects = {
     role: "COMMUNICATION & IDENTITÉ ÉVÉNEMENTIELLE · MONS · 2026",
     description: "Accompagnement d’un projet événementiel dédié aux musiques électroniques. Travail sur la stratégie de marque, la direction artistique, les prises de parole et les contenus qui donnent le ton aux événements.",
     tags: ["Brand strategy", "Direction artistique", "Social media", "Événementiel"],
-    images: ["the-roof-01.jpg", "the-roof-02.jpg", "the-roof-03.jpg"]
+    images: ["the-roof-logo.png"]
   },
   conception: {
     title: "LA CONCEPTION",
@@ -26,7 +26,7 @@ const projects = {
     role: "ÉQUIPE ÉVÉNEMENTIELLE · QUÉVY · 2025 — EN COURS",
     description: "Plus d’un an d’expérience au contact du public dans un domaine viticole belge. Accueil, service et attention portée à l’expérience visiteurs lors d’événements et de moments de réception.",
     tags: ["Accueil", "Hospitality", "Expérience public", "Événementiel"],
-    images: ["chant-eole-01.jpg", "chant-eole-02.jpg"]
+    images: ["chant-eole-01.jpg"]
   },
   dansaert: {
     title: "DANSAERT ATHLETICS",
