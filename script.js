@@ -5,7 +5,7 @@ const projects = {
     role: "STAGE — COMMUNICATION & CONTENT · LIÈGE · JANVIER À JUILLET 2026",
     description: "Au Camping des Ardentes, j’ai participé à la communication d’une expérience à part entière du festival. Community management, création de contenus, coordination et réflexion autour de l’expérience festivaliers : un stage très terrain, au rythme du festival.",
     tags: ["Community management", "Création de contenu", "Festival", "Coordination"],
-    images: ["ardentes-01.jpg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.jpg"]
+    images: ["ardentes-01.jpeg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.JPG"]
   },
   theroof: {
     title: "THE ROOF",
@@ -26,7 +26,7 @@ const projects = {
     role: "ÉQUIPE ÉVÉNEMENTIELLE · QUÉVY · 2025 — EN COURS",
     description: "Plus d’un an d’expérience au contact du public dans un domaine viticole belge. Accueil, service et attention portée à l’expérience visiteurs lors d’événements et de moments de réception.",
     tags: ["Accueil", "Hospitality", "Expérience public", "Événementiel"],
-    images: ["chant-eole-01.jpg"]
+    images: ["chant-eole-01..jpeg"]
   },
   dansaert: {
     title: "DANSAERT ATHLETICS",

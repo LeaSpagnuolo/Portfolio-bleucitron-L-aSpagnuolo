@@ -1,59 +1,24 @@
-# Portfolio — Léa Spagnuolo / Bleu Citron
+# Portfolio Bleu Citron — fichiers corrigés
 
-Site statique prêt à être déposé à la racine du repository GitHub existant.
+Remplace les fichiers `index.html`, `styles.css` et `script.js` à la racine du dépôt GitHub par ceux de ce dossier.
 
-## Structure
+Les chemins de la Hero ont été corrigés pour pointer vers `assets/media/`, où se trouvent les photos visibles dans ta capture. Les noms des photos Ardentes et Chant d'Éole ont également été alignés sur les noms réellement visibles dans GitHub.
 
-- `index.html` : contenu du portfolio
-- `styles.css` : identité visuelle, textures et mise en page responsive
-- `script.js` : interactions et fiches détaillées des expériences
-- `assets/CV_Lea_Spagnuolo.pdf` : CV téléchargeable
-- `assets/` : les deux images de la Hero
-- `assets/media/` : photos et logo des projets
+## Structure à conserver
 
-## Médias à déposer
+- `index.html`
+- `styles.css`
+- `script.js`
+- `assets/media/`
 
-Conserver exactement ces noms de fichiers (minuscules, sans accents, sans espaces).
+## Médias à ajouter encore dans `assets/media/`
 
-| Emplacement | Nom du fichier | Utilisation |
-|---|---|---|
-| `assets/` | `lea-festival.jpg` | Hero — photo principale |
-| `assets/` | `interview-event.jpg` | Hero — deuxième photo |
-| `assets/media/` | `the-roof-logo.png` | The Roof — logo uniquement |
-| `assets/media/` | `ardentes-01.jpg` à `ardentes-04.jpg` | Les Ardentes — 4 photos |
-| `assets/media/` | `conception-01.jpg` à `conception-03.jpg` | La Conception — 3 photos |
-| `assets/media/` | `chant-eole-01.jpg` | Chant d’Éole — photo verticale 9:16 |
-| `assets/media/` | `dansaert-01.jpg` | Dansaert Athletics — 1 photo |
+La capture fournie ne montre pas ces quatre fichiers :
+- `the-roof-logo.png`
+- `conception-01.jpg`
+- `conception-02.jpg`
+- `conception-03.jpg`
 
-Cela représente 12 médias au total, en comptant les deux photos de la Hero et le logo de The Roof.
+Tant qu'ils ne sont pas ajoutés, les fiches correspondantes afficheront un message « Fichier introuvable » à la place de l'image. Le reste du site peut fonctionner.
 
-### Formats et cadrage
-
-- Les images de la Hero sont cadrées en paysage/portrait dans les cadres du montage. Le site utilise `object-fit: cover` pour remplir les cadres sans déformer les photos.
-- Les galeries de projets s'adaptent au nombre de visuels disponibles et conservent le ratio natif de chaque image : aucun recadrage forcé.
-- Chant d’Éole conserve son format vertical 9:16 et s'affiche sans recadrage destructeur.
-- Le logo de The Roof est affiché sur un fond neutre, sans être étiré.
-- Les photos sont en noir et blanc au repos et passent en couleur au survol. Les cadres suivent les proportions des fichiers ; les photos verticales restent verticales et les paysages restent en paysage.
-
-Tu peux utiliser `.png`, `.jpg` ou `.webp`, mais si tu changes un nom ou une extension, il faudra aussi modifier le nom correspondant dans `script.js` ou dans `index.html`.
-
-## Identité visuelle
-
-La direction graphique repose sur le bleu électrique, le jaune acide et le vert citron pastel, avec :
-- une trame de points de densité variable ;
-- des étoiles graphiques à cinq branches, tramées (pas des pictogrammes décoratifs) ;
-- une texture légère de grain imprimé ;
-- des compositions asymétriques et des aplats francs.
-
-## Mise en ligne sur GitHub
-
-1. Dépose le contenu de ce dossier à la racine de ton repository existant.
-2. Dans **Settings → Pages**, vérifie que la publication se fait depuis la branche `main` et le dossier `/ (root)`.
-3. Enregistre. GitHub Pages publiera le site.
-
-## À vérifier avant publication
-
-- Remplacer les deux photos provisoires de la Hero par les photos originales si tu en as de meilleures.
-- Ajouter les médias de projets dans `assets/media/` avec les noms exacts ci-dessus.
-- Vérifier les dates, intitulés et coordonnées.
-- Remplacer le lien LinkedIn générique par ton URL exacte.
+Important : les noms de fichiers sont sensibles aux majuscules/minuscules sur GitHub Pages.
