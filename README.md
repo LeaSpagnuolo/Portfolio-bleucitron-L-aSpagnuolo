@@ -1,24 +1,32 @@
-# Portfolio Bleu Citron — fichiers corrigés
+# Portfolio — Léa Spagnuolo | Candidature Bleu Citron
 
-Remplace les fichiers `index.html`, `styles.css` et `script.js` à la racine du dépôt GitHub par ceux de ce dossier.
+Version regroupée pour mise en ligne sur GitHub Pages.
 
-Les chemins de la Hero ont été corrigés pour pointer vers `assets/media/`, où se trouvent les photos visibles dans ta capture. Les noms des photos Ardentes et Chant d'Éole ont également été alignés sur les noms réellement visibles dans GitHub.
+## Contenu
+- `index.html` : contenu du portfolio, avec les mini-descriptions harmonisées dans « En production ».
+- `styles.css` : identité visuelle et mise en page responsive.
+- `script.js` : ouverture des fiches projets, galeries et vidéo de La Conception.
+- `assets/lea-festival.jpg` et `assets/interview-event.jpg` : visuels de la Hero.
+- `assets/CV_Lea_Spagnuolo.pdf` : CV téléchargeable.
+- `assets/media/` : dossier où déposer les photos et le logo des projets.
 
-## Structure à conserver
+## Informations présentées
+- Stage recherché : 6 mois à partir de la semaine du 22 mars 2027.
+- Mobilité : Paris ou Toulouse, avec une préférence pour Toulouse.
+- Les Ardentes : stage en communication et contenus, avec un focus sur le Camping des Ardentes.
+- The Roof : projet événementiel associant musique électronique et sport, avec des formats Rave & Run et Open Air.
+- La Conception : événement mode et musique, plus de 200 visiteurs, 30 mannequins et 9 créateurs.
+- Chant d’Éole : expérience au sein de l’équipe événementielle, accueil et service.
+- Dansaert Athletics : salle de sport bruxelloise, relation avec les membres et contribution à la communication via les stories.
 
-- `index.html`
-- `styles.css`
-- `script.js`
-- `assets/media/`
+## Ajouter les médias projets
+Consulte `assets/media/À_LIRE.txt` pour les noms de fichiers attendus. Les photos de projets ne sont pas présentes dans les sources disponibles pour cette version ; il faut y copier les originaux avant publication.
 
-## Médias à ajouter encore dans `assets/media/`
+## Mise en ligne
+1. Décompresse l’archive.
+2. Dépose le contenu du dossier à la racine du dépôt GitHub existant (pas le dossier parent).
+3. Vérifie que `index.html`, `styles.css` et `script.js` sont bien au même niveau.
+4. Dans GitHub : **Settings → Pages**, sélectionne la branche `main` et le dossier `/ (root)`.
+5. Enregistre et attends la publication.
 
-La capture fournie ne montre pas ces quatre fichiers :
-- `the-roof-logo.png`
-- `conception-01.jpg`
-- `conception-02.jpg`
-- `conception-03.jpg`
-
-Tant qu'ils ne sont pas ajoutés, les fiches correspondantes afficheront un message « Fichier introuvable » à la place de l'image. Le reste du site peut fonctionner.
-
-Important : les noms de fichiers sont sensibles aux majuscules/minuscules sur GitHub Pages.
+Ne renomme pas les fichiers sans adapter les chemins dans le HTML ou `script.js`.

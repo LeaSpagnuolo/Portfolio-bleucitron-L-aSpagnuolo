@@ -267,3 +267,181 @@ body{background:var(--paper)}
  }
  .gallery-chanteole img:only-child{max-width:100%;max-height:76vh}
 }
+
+
+/* ─── Fiches projets : véritable composition texte / images côte à côte ─── */
+.project-modal .modal-panel{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  width:min(1100px,100%);
+  max-height:90vh;
+  overflow:auto;
+  position:relative;
+  isolation:isolate;
+}
+.project-modal .modal-panel::before{
+  z-index:-1;
+  pointer-events:none;
+}
+.modal-layout{
+  display:grid;
+  grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);
+  gap:clamp(22px,4vw,52px);
+  align-items:center;
+  position:relative;
+  z-index:1;
+  min-width:0;
+}
+.modal-copy{
+  grid-column:1;
+  min-width:0;
+  position:relative;
+  z-index:2;
+}
+.modal-gallery{
+  grid-column:2;
+  min-width:0;
+  width:100%;
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-content:center;
+  align-items:center;
+  position:relative;
+  z-index:3;
+}
+.modal-gallery img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:auto !important;
+  max-height:430px;
+  min-width:0;
+  object-fit:contain !important;
+  object-position:center;
+  background:transparent;
+  filter:grayscale(1);
+  transition:filter .35s ease, transform .35s ease;
+}
+.modal-gallery img:hover{
+  filter:grayscale(0);
+  transform:scale(1.015);
+  z-index:4;
+}
+.modal-gallery img:only-child{
+  grid-column:1 / -1;
+  justify-self:center;
+  width:auto;
+  max-width:100%;
+  max-height:70vh;
+  object-fit:contain !important;
+}
+/* Les photos verticales uniques restent à côté du texte, sans être étirées. */
+.gallery-dansaert img:only-child,
+.gallery-chanteole img:only-child{
+  width:auto;
+  max-width:100%;
+  max-height:70vh;
+  justify-self:center;
+}
+.gallery-thero img:only-child{
+  width:min(100%,390px);
+  max-height:50vh;
+}
+.gallery-ardentes img{max-height:250px}
+.gallery-conception img{max-height:320px}
+.modal-gallery .media-missing{
+  grid-column:1 / -1;
+  position:relative;
+  z-index:3;
+}
+.modal-footnote{
+  position:relative;
+  z-index:2;
+  margin-top:24px;
+}
+@media(max-width:700px){
+  .project-modal .modal-panel{display:block}
+  .modal-layout{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .modal-copy{width:100%}
+  .modal-gallery{
+    width:100%;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    margin-top:12px;
+  }
+  .modal-gallery img{max-height:380px}
+  .modal-gallery img:only-child{max-height:65vh}
+  .gallery-dansaert img:only-child,
+  .gallery-chanteole img:only-child{max-height:65vh}
+}
+
+
+/* Vidéo intégrée dans la composition de La Conception */
+.project-video{
+  grid-column:1 / -1;
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  background:#101010;
+  z-index:3;
+}
+.project-video iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
+
+/* Hero : les trames décoratives restent derrière les photographies. */
+.hero-visual{isolation:isolate;position:relative}
+.hero-visual .photo{z-index:3}
+.hero-visual .photo img{position:relative;z-index:1}
+.hero-visual .dot-cloud{z-index:0;pointer-events:none}
+.hero-visual .halftone{z-index:0;pointer-events:none}
+.hero-visual .star-stamp-hero{z-index:1;pointer-events:none}
+.hero-visual .vertical-note{z-index:4;pointer-events:none}
+.hero-visual .sticker{z-index:4;pointer-events:none}
+
+
+/* Refonte de la bannière : photos en composition éditoriale, sans chevauchement ni cadre blanc */
+.topbar .brand{font-size:clamp(16px,1.7vw,23px);letter-spacing:-.065em;white-space:nowrap}
+.topbar .brand span{display:none}
+.hero-grid{grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,76px)}
+.hero-copy{max-width:660px}
+.hero-visual{height:clamp(430px,42vw,570px);display:grid;grid-template-columns:1.08fr .82fr;grid-template-rows:1fr;align-items:center;gap:clamp(12px,1.8vw,25px);padding:24px 12px 35px 0}
+.hero-visual .photo{position:relative;inset:auto;width:100%;height:auto;transform:none;overflow:hidden;border:0;background:var(--acid);box-shadow:10px 10px 0 var(--acid)}
+.hero-visual .photo-main{aspect-ratio:3/4;align-self:center;margin-top:8px}
+.hero-visual .photo-small{aspect-ratio:4/5;align-self:center;margin-top:90px}
+.hero-visual .photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .45s ease,transform .6s ease}
+.hero-visual .photo:hover img{filter:grayscale(0);transform:scale(1.035)}
+.hero-visual .vertical-note{left:auto;right:0;bottom:0;writing-mode:horizontal-tb;transform:none;color:var(--acid);font-size:9px;letter-spacing:.13em}
+.hero-visual .halftone{right:-7%;bottom:4%;width:145px;height:145px;opacity:.5;z-index:0}
+.hero-visual .photo{z-index:2}
+.hero::before{opacity:.11}
+.hero::after{opacity:.12}
+/* La bande de transition est citron, jamais blanche */
+.hero-bottom{border-top:1px solid #eaff0066}
+.intro-band{background:var(--butter)}
+.ticker{background:var(--acid);color:var(--blue);border-top:1px solid var(--blue);border-bottom:1px solid var(--blue)}
+@media(max-width:800px){
+ .topbar .brand{font-size:17px;letter-spacing:-.06em}
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-visual{height:clamp(350px,88vw,470px);margin-top:5px;grid-template-columns:1.08fr .82fr;gap:15px;padding:12px 12px 32px 0}
+ .hero-visual .photo-main{width:100%;height:auto;aspect-ratio:3/4;margin-top:0}
+ .hero-visual .photo-small{width:100%;height:auto;aspect-ratio:4/5;margin-top:58px}
+ .hero-visual .vertical-note{font-size:8px}
+}
+@media(max-width:430px){
+ .topbar .brand{font-size:15px}
+ .hero-visual{height:350px;gap:12px;padding-right:10px}
+ .hero-visual .photo{box-shadow:6px 6px 0 var(--acid)}
+ .hero-visual .photo-small{margin-top:42px}
+ .hero-visual .halftone{width:95px;height:95px}
+}

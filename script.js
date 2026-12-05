@@ -10,15 +10,16 @@ const projects = {
   theroof: {
     title: "THE ROOF",
     role: "COMMUNICATION & IDENTITÉ ÉVÉNEMENTIELLE · MONS · 2026",
-    description: "Accompagnement d’un concept événementiel à la croisée de l’électro et du sport, avec des formats Rave & Run et des Open Air. Travail sur la stratégie de marque, la direction artistique, les prises de parole et les contenus de promotion.",
-    tags: ["Rave & Run", "Open Air", "Électro & sport", "Communication"],
+    description: "The Roof est un projet événementiel qui associe musique électronique et sport. À travers des formats comme les Rave & Run et les Open Air, je participe à construire son univers et sa communication : stratégie de marque, direction artistique, prises de parole et contenus de promotion.",
+    tags: ["Événement électro & sportif", "Rave & Run", "Open Air", "Communication"],
     images: ["the-roof-logo.png"]
   },
   conception: {
     title: "LA CONCEPTION",
     role: "COMMUNICATION & OPERATIONS · BRUXELLES · AVRIL 2025",
-    description: "Un événement qui fait dialoguer mode et musique, imaginé et coordonné de la communication à l’accueil du public. Le projet a réuni plus de 200 visiteurs, 30 mannequins et 9 créateurs.",
-    tags: ["Mode", "Musique", "Communication", "Production"],
+    description: "La Conception est un événement qui réunit les univers de la mode et de la musique. De la communication à la coordination sur le terrain, j’ai contribué à faire vivre ce rendez-vous qui a rassemblé plus de 200 visiteurs, 30 mannequins et 9 créateurs.",
+    tags: ["Événement mode & musique", "Communication", "Coordination", "Production"],
+    video: "JKFGwq4qybk",
     images: ["conception-01.jpg", "conception-02.jpg", "conception-03.jpg"]
   },
   chanteole: {
@@ -31,7 +32,7 @@ const projects = {
   dansaert: {
     title: "DANSAERT ATHLETICS",
     role: "VENTE & RELATION CLIENT · BRUXELLES",
-    description: "Au sein de cette salle de sport, je participe à la vie de la structure, au contact des membres, mais aussi à sa communication au quotidien, notamment à travers la création et la publication de stories.",
+    description: "Dansaert Athletics est une salle de sport bruxelloise où je participe à la vie quotidienne de la structure. En parallèle du contact avec les membres, je contribue à sa communication, notamment par la création et la publication de stories pour ses réseaux sociaux.",
     tags: ["Salle de sport", "Communication", "Stories", "Réseaux sociaux"],
     images: ["dansaert-01.jpg"]
   }
@@ -62,6 +63,19 @@ function openProject(key) {
   gallery.replaceChildren();
   gallery.dataset.count = String(project.images.length);
   gallery.className = `modal-gallery gallery-${key}`;
+  if (project.video) {
+    const video = document.createElement("div");
+    video.className = "project-video";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.video)}`;
+    iframe.title = `${project.title} — vidéo du projet`;
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    video.append(iframe);
+    gallery.append(video);
+  }
   project.images.forEach((filename, index) => {
     const img = document.createElement("img");
     img.src = `assets/media/${filename}`;
