@@ -445,3 +445,52 @@ body{background:var(--paper)}
  .hero-visual .photo-small{margin-top:42px}
  .hero-visual .halftone{width:95px;height:95px}
 }
+
+/* Ajustements finaux : photos de projets en composition éditoriale, sans galerie verticale */
+.brand{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:clamp(17px,2vw,25px);letter-spacing:-.07em}
+.brand span{font-size:27px;line-height:1;color:var(--acid);margin:0}
+.topbar{background:var(--blue);border-bottom:1px solid #ffffff55;color:white}
+.topbar .brand,.topbar nav a{color:white}
+.topbar nav a:hover{color:var(--acid)}
+.intro-band{background:var(--butter)}
+.ticker{background:var(--acid);color:var(--blue);border-top:1px solid var(--blue);border-bottom:1px solid var(--blue)}
+/* On retire les motifs circulaires qui surchargeaient la section Projets & terrain. */
+.first-act::after,.graphic-collage::before,.collage-orbit,.collage-dotfield{display:none!important}
+.graphic-collage{background:var(--acid);border:0;min-height:440px;display:flex;align-items:center;justify-content:center}
+.collage-word{position:relative;inset:auto;transform:rotate(-4deg);font-size:clamp(76px,10vw,145px);line-height:.76;text-align:center}
+.collage-caption{position:absolute;left:18px;bottom:18px;color:var(--blue)}
+.modal-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:26px;align-items:start;margin-top:8px}
+.modal-copy{min-width:0}
+.modal-description{margin:0;max-width:unset}
+.modal-tags{margin:22px 0 0}
+.modal-gallery{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+.modal-gallery:empty{display:none}
+.modal-gallery img{grid-column:auto!important;width:100%;height:150px!important;max-height:none!important;aspect-ratio:4/3!important;object-fit:cover!important;background:var(--butter);border:0}
+.modal-gallery img:nth-child(2){aspect-ratio:3/4!important}
+.modal-gallery img:nth-child(3){aspect-ratio:16/9!important}
+.modal-gallery img:nth-child(4){aspect-ratio:4/5!important}
+.modal-gallery.gallery-theroof{display:flex;align-items:center;justify-content:center;background:var(--butter);padding:14px;min-height:190px}
+.modal-gallery.gallery-theroof img:only-child{width:100%;height:160px!important;aspect-ratio:16/9!important;object-fit:contain!important}
+.modal-gallery.gallery-chanteole,.modal-gallery.gallery-dansaert{display:block;max-width:210px;margin-left:auto}
+.modal-gallery.gallery-chanteole img:only-child,.modal-gallery.gallery-dansaert img:only-child{width:100%;height:220px!important;aspect-ratio:3/4!important;object-fit:cover!important}
+.modal-gallery.gallery-conception{grid-template-columns:repeat(3,minmax(0,1fr));grid-column:1/-1;margin-top:20px}
+.modal-gallery.gallery-conception img{height:170px!important}
+.modal-panel::before{display:none}
+.modal-footnote{display:none}
+@media(max-width:650px){
+ .brand{font-size:16px;letter-spacing:-.06em}.brand span{font-size:23px}
+ .topbar nav{gap:9px;font-size:8px}.topbar nav a:nth-child(3){display:none}
+ .modal-detail-grid{grid-template-columns:1fr;gap:18px}
+ .modal-gallery.gallery-chanteole,.modal-gallery.gallery-dansaert{max-width:150px;margin:0 auto 0 0}
+ .modal-gallery.gallery-conception{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modal-gallery.gallery-conception img{height:130px!important}
+ .modal-gallery img{height:130px!important}
+}
+
+
+/* Nettoyage final : la section Projets & terrain reste sans trame circulaire. */
+.first-act::after{display:none !important;content:none !important}
+.graphic-collage::before,.collage-dotfield,.collage-orbit,.star-stamp-large{display:none !important}
+.graphic-collage{background:var(--acid);min-height:360px;display:flex;align-items:center;justify-content:center}
+.collage-word{display:block;position:relative;inset:auto;transform:none;text-align:center;font-size:clamp(64px,8vw,112px);line-height:.82}
+.collage-caption{position:absolute;left:18px;bottom:18px}

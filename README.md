@@ -30,3 +30,6 @@ Consulte `assets/media/À_LIRE.txt` pour les noms de fichiers attendus. Les phot
 5. Enregistre et attends la publication.
 
 Ne renomme pas les fichiers sans adapter les chemins dans le HTML ou `script.js`.
+
+
+**Important :** les photos originales des projets ne sont pas présentes dans le dossier reçu pour cette mise à jour. Elles doivent être copiées dans `assets/media/` avec les noms exacts du tableau ci-dessus. Les deux photos de la bannière sont bien incluses dans `assets/`.

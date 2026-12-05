@@ -27,7 +27,7 @@ const projects = {
     role: "ÉQUIPE ÉVÉNEMENTIELLE · QUÉVY · 2025 — EN COURS",
     description: "Plus d’un an d’expérience au contact du public dans un domaine viticole belge. Accueil, service et attention portée à l’expérience visiteurs lors d’événements et de moments de réception.",
     tags: ["Accueil", "Hospitality", "Expérience public", "Événementiel"],
-    images: ["chant-eole-01..jpeg"]
+    images: ["chant-eole-01.jpg"]
   },
   dansaert: {
     title: "DANSAERT ATHLETICS",
@@ -83,10 +83,8 @@ function openProject(key) {
     img.loading = "lazy";
     img.decoding = "async";
     img.onerror = () => {
-      const missing = document.createElement("div");
-      missing.className = "media-missing";
-      missing.textContent = `Fichier introuvable : ${filename}`;
-      img.replaceWith(missing);
+      img.remove();
+      gallery.classList.add("has-missing-media");
     };
     gallery.append(img);
   });
