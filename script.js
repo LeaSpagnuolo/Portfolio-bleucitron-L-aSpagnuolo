@@ -10,14 +10,14 @@ const projects = {
   theroof: {
     title: "THE ROOF",
     role: "COMMUNICATION & IDENTITÉ ÉVÉNEMENTIELLE · MONS · 2026",
-    description: "The Roof est un projet événementiel qui associe musique électronique et sport. À travers des formats comme les Rave & Run et les Open Air, je participe à construire son univers et sa communication : stratégie de marque, direction artistique, prises de parole et contenus de promotion.",
+    description: "The Roof est un concept événementiel dédié à la musique électronique, avec une esthétique inspirée des scènes house et des destinations festives. Des Rave & Run aux Open Air, je participe à construire son identité, sa direction artistique et sa communication.",
     tags: ["Événement électro & sportif", "Rave & Run", "Open Air", "Communication"],
     images: ["the-roof-logo.png"]
   },
   conception: {
     title: "LA CONCEPTION",
     role: "COMMUNICATION & OPERATIONS · BRUXELLES · AVRIL 2025",
-    description: "La Conception est un événement que j’ai imaginé autour de la rencontre entre mode, musique électronique et création. J’ai construit sa communication et participé à sa coordination : plus de 200 visiteurs, 30 mannequins et 9 créateurs réunis autour d’un même univers.",
+    description: "La Conception est un événement qui fait dialoguer mode et musique électronique. J’ai imaginé ce concept et participé à sa communication et à sa coordination, en réunissant plus de 200 visiteurs, 30 mannequins et 9 créateurs autour d’un même univers.",
     tags: ["Événement mode & musique", "Communication", "Coordination", "Production"],
     video: "JKFGwq4qybk",
     images: []
@@ -39,6 +39,9 @@ const projects = {
 };
 
 const modal = document.querySelector("#project-modal");
+// Le dialogue est déplacé directement dans body pour éviter les contextes de superposition
+// créés par les sections et garantir un vrai fond opaque sur toute la fenêtre.
+if (modal && modal.parentElement !== document.body) document.body.append(modal);
 const title = document.querySelector("#modal-title");
 const kicker = document.querySelector("#modal-kicker");
 const role = document.querySelector("#modal-role");
