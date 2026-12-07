@@ -17,7 +17,7 @@ const projects = {
   conception: {
     title: "LA CONCEPTION",
     role: "COMMUNICATION & OPERATIONS · BRUXELLES · AVRIL 2025",
-    description: "La Conception est un événement qui fait dialoguer mode et musique électronique. J’ai imaginé ce concept et participé à sa communication et à sa coordination, en réunissant plus de 200 visiteurs, 30 mannequins et 9 créateurs autour d’un même univers.",
+    description: "La Conception est un événement qui fait dialoguer la mode et la musique. J’ai imaginé ce concept et participé à sa communication et à sa coordination, en réunissant plus de 200 visiteurs, 30 mannequins et 9 créateurs autour d’un même univers.",
     tags: ["Événement mode & musique", "Communication", "Coordination", "Production"],
     video: "JKFGwq4qybk",
     images: []
