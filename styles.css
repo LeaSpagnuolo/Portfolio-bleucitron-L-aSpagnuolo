@@ -846,3 +846,148 @@ body.modal-open{overflow:hidden!important}
   .modal-panel[data-project="dansaert"] .modal-gallery img{width:min(100%,270px)!important}
   .production::before{right:1vw;top:38%;font-size:110px}
 }
+
+
+/* ÉQUILIBRAGE DES PAGES — hero et coulisses plus généreux */
+@media(min-width:801px){
+  .hero{
+    min-height:clamp(820px,112vh,1080px)!important;
+    padding-bottom:30px!important;
+  }
+  .hero-grid{
+    min-height:clamp(690px,91vh,900px)!important;
+    padding-top:34px!important;
+    padding-bottom:34px!important;
+  }
+  .intro-band{
+    min-height:clamp(700px,88vh,900px)!important;
+    padding-top:34px!important;
+    padding-bottom:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:space-between!important;
+  }
+  .intro-band .band-grid{
+    flex:1 0 auto!important;
+    align-content:center!important;
+    padding:clamp(75px,10vh,125px) 0!important;
+  }
+}
+@media(max-width:800px){
+  .hero{min-height:0!important;padding-bottom:24px!important}
+  .hero-grid{min-height:0!important;padding-top:24px!important;padding-bottom:22px!important}
+  .intro-band{min-height:0!important;padding-top:25px!important}
+  .intro-band .band-grid{padding:52px 0!important}
+}
+@media(max-width:600px){
+  .hero-grid{padding-top:16px!important;padding-bottom:18px!important}
+  .intro-band .band-grid{padding:42px 0!important}
+}
+
+/* Les pages expériences : petits détails graphiques cohérents, sans gêner le contenu. */
+.project-modal .modal-panel{position:relative!important;overflow:auto!important}
+.project-modal .modal-panel::before{
+  content:"✳";position:absolute;right:24px;top:18px;
+  color:#eaff00;font-size:34px;line-height:1;
+  text-shadow:2px 2px 0 #1739e8;pointer-events:none;
+}
+.project-modal .modal-kicker{
+  display:inline-block!important;
+  padding:6px 9px!important;
+  background:#eaff00!important;color:#1739e8!important;
+  border:1px solid #1739e8!important;
+  transform:rotate(-1deg);
+}
+.project-modal .modal-footnote{
+  display:inline-block!important;
+  padding:6px 9px!important;
+  background:#e8f5a5!important;
+  color:#1739e8!important;
+  transform:rotate(.7deg);
+}
+.project-modal .modal-panel[data-project="ardentes"]::after,
+.project-modal .modal-panel[data-project="theroof"]::after,
+.project-modal .modal-panel[data-project="dansaert"]::after,
+.project-modal .modal-panel[data-project="conception"]::after,
+.project-modal .modal-panel[data-project="chanteole"]::after{
+  content:"";position:absolute;right:18px;bottom:18px;
+  width:54px;height:54px;border:2px solid #1739e8;
+  border-radius:50%;box-shadow:4px 4px 0 #eaff00;
+  pointer-events:none;opacity:.8;
+}
+
+/* The Roof : logo carré placé en regard du texte, centré dans son espace. */
+.modal-panel[data-project="theroof"] .modal-layout{
+  grid-template-columns:minmax(0,1.15fr) minmax(180px,.85fr)!important;
+  align-items:center!important;
+  gap:clamp(22px,4vw,42px)!important;
+}
+.modal-panel[data-project="theroof"] .modal-copy{
+  align-self:center!important;
+}
+.modal-panel[data-project="theroof"] .modal-gallery{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  width:100%!important;
+  margin:0!important;
+}
+.modal-panel[data-project="theroof"] .modal-gallery img{
+  display:block!important;
+  width:min(100%,260px)!important;
+  max-width:260px!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0 auto!important;
+}
+
+/* Dansaert : texte à gauche, photo portrait à droite et alignée sur le début du texte. */
+.modal-panel[data-project="dansaert"] .modal-layout{
+  grid-template-columns:minmax(0,1fr) minmax(190px,.78fr)!important;
+  align-items:start!important;
+  gap:clamp(20px,3.5vw,36px)!important;
+}
+.modal-panel[data-project="dansaert"] .modal-copy{
+  align-self:start!important;
+}
+.modal-panel[data-project="dansaert"] .modal-gallery{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:flex-start!important;
+  align-self:start!important;
+  width:100%!important;
+  margin:0!important;
+  padding-top:0!important;
+}
+.modal-panel[data-project="dansaert"] .modal-gallery img{
+  display:block!important;
+  width:min(100%,300px)!important;
+  max-width:300px!important;
+  height:auto!important;
+  aspect-ratio:3/4!important;
+  max-height:430px!important;
+  object-fit:cover!important;
+  object-position:top center!important;
+  margin:0!important;
+}
+
+/* Sur écran étroit, on empile proprement texte puis média. */
+@media(max-width:800px){
+  .modal-panel[data-project="theroof"] .modal-layout,
+  .modal-panel[data-project="dansaert"] .modal-layout{
+    grid-template-columns:1fr!important;
+    gap:16px!important;
+  }
+  .modal-panel[data-project="theroof"] .modal-gallery,
+  .modal-panel[data-project="dansaert"] .modal-gallery{
+    justify-content:center!important;
+    margin-top:4px!important;
+  }
+  .modal-panel[data-project="dansaert"] .modal-gallery img{
+    width:min(100%,300px)!important;
+    margin:0 auto!important;
+  }
+}
