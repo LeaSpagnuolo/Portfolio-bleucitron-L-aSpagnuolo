@@ -20,7 +20,7 @@ const projects = {
     description: "La Conception est un événement qui réunit les univers de la mode et de la musique. De la communication à la coordination sur le terrain, j’ai contribué à faire vivre ce rendez-vous qui a rassemblé plus de 200 visiteurs, 30 mannequins et 9 créateurs.",
     tags: ["Événement mode & musique", "Communication", "Coordination", "Production"],
     video: "JKFGwq4qybk",
-    images: ["conception-01.jpg", "conception-02.jpg", "conception-03.jpg"]
+    images: []
   },
   chanteole: {
     title: "CHANT D’ÉOLE",
@@ -54,6 +54,7 @@ function openProject(key) {
   kicker.textContent = "EXPÉRIENCE / " + String(Object.keys(projects).indexOf(key) + 1).padStart(2, "0");
   title.textContent = project.title;
   role.textContent = project.role;
+  modal.querySelector(".modal-panel").dataset.project = key;
   description.textContent = project.description;
   tags.replaceChildren(...project.tags.map((tag) => {
     const span = document.createElement("span");
@@ -82,6 +83,7 @@ function openProject(key) {
     img.alt = `${project.title} — visuel ${index + 1}`;
     img.loading = "lazy";
     img.decoding = "async";
+    img.style.aspectRatio = "auto";
     img.onerror = () => {
       img.remove();
       gallery.classList.add("has-missing-media");

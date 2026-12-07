@@ -14,7 +14,7 @@
 <body>
   <div class="grain"></div>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Retour en haut">LÉA SPAGNUOLO<span>✳</span></a>
+    <a class="brand" href="#top" aria-label="Retour en haut">LÉA SPAGNUOLO<span aria-hidden="true">✳</span></a>
     <nav aria-label="Navigation principale">
       <a href="#coulisses">Les coulisses</a>
       <a href="#production">Production</a>
@@ -35,8 +35,8 @@
           <a class="round-link" href="#coulisses">ENTRER DANS LES COULISSES <b>↘</b></a>
         </div>
         <div class="hero-visual">
-          <figure class="photo photo-main"><img src="assets/lea-festival.jpg" alt="Léa sur un événement"></figure>
-          <figure class="photo photo-small"><img src="assets/interview-event.jpg" alt="Échange avec un intervenant pendant un événement"></figure>
+          <figure class="photo photo-main"><img src="./assets/lea-festival.jpg" alt="Léa sur un événement" loading="eager" fetchpriority="high"></figure>
+          <figure class="photo photo-small"><img src="./assets/interview-event.jpg" alt="Échange avec un intervenant pendant un événement" loading="eager" fetchpriority="high"></figure>
           <span class="vertical-note">TOUJOURS CÔTÉ COULISSES</span>
           <div class="halftone"></div>
         </div>
@@ -105,9 +105,12 @@
           <div class="project-note"><b>02 — BRAND & EVENT</b><span>The Roof · Identité, stratégie et communication</span></div>
           <div class="project-note"><b>03 — CRÉATION</b><span>La Conception · Événement mode</span></div>
         </div>
-        <div class="collage graphic-collage" aria-hidden="true">
-          <div class="collage-word">ÇA<br>SE<br>PASSE<br><em>ICI.</em></div>
-          <span class="collage-caption">SUR LE TERRAIN, C’EST LÀ QUE ÇA SE PASSE.</span>
+        <div class="terrain-media" aria-label="Emplacement pour un visuel de projet">
+          <div class="terrain-media-inner">
+            <span class="terrain-media-index">VISUEL À AJOUTER</span>
+            <span class="terrain-media-mark">+</span>
+            <span class="terrain-media-caption">PROJETS · ÉVÉNEMENTS · TERRAIN</span>
+          </div>
         </div>
       </div>
     </section>
