@@ -2,7 +2,7 @@
 const projects = {
   ardentes: {
     title: "LES ARDENTES",
-    role: "STAGE — COMMUNICATION & CONTENT · LIÈGE · JANVIER À JUILLET 2026",
+    role: "STAGE — COMMUNICATION & CAMPING · LIÈGE · JANVIER À JUILLET 2026",
     description: "Au Camping des Ardentes, j’ai participé à la communication d’une expérience à part entière du festival. Community management, création de contenus, coordination et réflexion autour de l’expérience festivaliers : un stage très terrain, au rythme du festival.",
     tags: ["Community management", "Création de contenu", "Festival", "Coordination"],
     images: ["ardentes-01.jpeg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.JPG"]

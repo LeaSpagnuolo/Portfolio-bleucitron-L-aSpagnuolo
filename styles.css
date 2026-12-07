@@ -681,3 +681,168 @@ body.modal-open{overflow:hidden!important}
   .production .exp-main h3{font-size:25px!important}
   .first-act::after{top:72px;right:5vw;font-size:38px}
 }
+
+
+/* AJUSTEMENTS DE COMPOSITION — version de finition */
+/* Les coulisses reprennent de l'ampleur ; le bandeau citron devient plus fin. */
+.intro-band .band-grid{
+  padding:clamp(48px,6.2vh,72px) 0!important;
+  gap:clamp(34px,5vw,68px)!important;
+}
+.intro-band .band-grid h2{font-size:clamp(50px,6vw,84px)!important}
+.intro-band .band-text{font-size:clamp(15px,1.25vw,17px)!important;line-height:1.48!important}
+.intro-band .band-text p{margin-bottom:16px!important}
+.intro-band .ticker{
+  min-height:0!important;
+  padding:9px 0!important;
+  line-height:1.2!important;
+  font-size:11px!important;
+}
+
+/* Expériences : lignes compactes, sans grands vides induits par les médias. */
+.production .experience{
+  grid-template-columns:42px minmax(0,1fr) 112px 20px!important;
+  gap:12px!important;
+  padding:16px 8px!important;
+  align-items:center!important;
+}
+.production .experience:hover{padding-left:12px!important;padding-right:12px!important}
+.production .exp-number{width:31px!important;height:31px!important;font-size:10px!important}
+.production .exp-main h3{font-size:clamp(23px,2.7vw,34px)!important}
+.production .exp-main>p:last-child{max-width:620px!important}
+.production .section-heading::before{display:none!important}
+.production .section-heading::after{
+  content:"✳"!important;
+  position:absolute!important;right:4%!important;top:10px!important;
+  font-size:clamp(44px,6vw,76px)!important;
+  color:#eaff00!important;
+  text-shadow:3px 3px 0 #1739e8!important;
+}
+.production{position:relative;isolation:isolate}
+.production::before{
+  content:"✳";position:absolute;z-index:-1;
+  right:4.5vw;top:32%;font-size:clamp(100px,17vw,220px);
+  line-height:1;color:#eaff00;opacity:.38;
+  transform:rotate(12deg);pointer-events:none;
+}
+
+/* Modales : galerie en grille compacte, alignée en haut du texte. */
+.modal-panel .modal-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  align-items:start!important;
+  gap:clamp(18px,3vw,30px)!important;
+}
+.modal-panel .modal-copy{min-width:0!important}
+.modal-panel .modal-description{
+  max-width:none!important;
+  width:100%!important;
+  line-height:1.48!important;
+  margin-top:0!important;
+}
+.modal-panel .modal-gallery{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start!important;
+  align-items:start!important;
+  gap:9px!important;
+  margin:0!important;
+  min-width:0!important;
+}
+.modal-panel .modal-gallery img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4/5!important;
+  max-height:245px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.modal-panel .modal-gallery:empty{display:none!important}
+.modal-panel .modal-tags{margin:18px 0 0!important;gap:8px 10px!important}
+.modal-panel .modal-tags span{padding:7px 9px!important}
+
+/* Les quatre photos des Ardentes forment un bloc 2x2 régulier, sans grand trou. */
+.modal-panel[data-project="ardentes"] .modal-gallery{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;
+}
+.modal-panel[data-project="ardentes"] .modal-gallery img{
+  aspect-ratio:4/5!important;
+  max-height:220px!important;
+}
+
+/* La Conception : la vidéo et le texte utilisent toute la largeur disponible. */
+.modal-panel[data-project="conception"] .modal-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+}
+.modal-panel[data-project="conception"] .modal-description{max-width:100%!important}
+.modal-panel[data-project="conception"] .modal-gallery{
+  display:block!important;
+  width:100%!important;
+  margin-top:8px!important;
+}
+.modal-panel[data-project="conception"] .project-video{
+  width:100%!important;
+  max-width:none!important;
+  aspect-ratio:16/9!important;
+}
+.modal-panel[data-project="conception"] .project-video iframe{
+  width:100%!important;height:100%!important;
+}
+
+/* Dansaert : image remontée et ancrée en haut, en vrai portrait. */
+.modal-panel[data-project="dansaert"] .modal-layout{
+  align-items:start!important;
+}
+.modal-panel[data-project="dansaert"] .modal-gallery{
+  align-self:start!important;
+  margin-top:0!important;
+}
+.modal-panel[data-project="dansaert"] .modal-gallery img{
+  margin:0!important;
+  width:min(100%,320px)!important;
+  aspect-ratio:3/4!important;
+  height:auto!important;
+  max-height:440px!important;
+  object-fit:cover!important;
+  object-position:top center!important;
+}
+
+/* "Les essentiels" reste bien calé à droite dans le bandeau de section. */
+.toolbox .section-kicker{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  text-align:right!important;
+}
+.toolbox .section-kicker span:last-child{
+  margin-left:auto!important;
+  text-align:right!important;
+}
+.toolbox .section-kicker::after{display:none!important}
+
+/* Grandes étoiles en décor, la trame de points ne traverse plus le texte. */
+.production .section-heading::before{display:none!important}
+.intro-band{position:relative;isolation:isolate}
+.intro-band::after{
+  content:"✳";position:absolute;z-index:-1;
+  right:5vw;top:30%;font-size:clamp(90px,13vw,170px);
+  color:#1739e8;opacity:.10;transform:rotate(-13deg);
+  pointer-events:none;
+}
+@media(max-width:800px){
+  .modal-panel .modal-layout{grid-template-columns:1fr!important}
+  .modal-panel .modal-gallery{margin-top:14px!important}
+  .modal-panel[data-project="conception"] .modal-layout{grid-template-columns:1fr!important}
+  .intro-band .band-grid{padding:38px 0!important}
+  .production .experience{grid-template-columns:36px minmax(0,1fr) 18px!important;gap:9px!important}
+}
+@media(max-width:600px){
+  .intro-band .ticker{padding:8px 0!important;font-size:10px!important}
+  .modal-panel .modal-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .modal-panel[data-project="dansaert"] .modal-gallery{grid-template-columns:1fr!important}
+  .modal-panel[data-project="dansaert"] .modal-gallery img{width:min(100%,270px)!important}
+  .production::before{right:1vw;top:38%;font-size:110px}
+}
