@@ -17,7 +17,7 @@ const projects = {
   conception: {
     title: "LA CONCEPTION",
     role: "COMMUNICATION & OPERATIONS · BRUXELLES · AVRIL 2025",
-    description: "La Conception est un événement qui réunit les univers de la mode et de la musique. De la communication à la coordination sur le terrain, j’ai contribué à faire vivre ce rendez-vous qui a rassemblé plus de 200 visiteurs, 30 mannequins et 9 créateurs.",
+    description: "La Conception est un événement que j’ai imaginé autour de la rencontre entre mode, musique électronique et création. J’ai construit sa communication et participé à sa coordination : plus de 200 visiteurs, 30 mannequins et 9 créateurs réunis autour d’un même univers.",
     tags: ["Événement mode & musique", "Communication", "Coordination", "Production"],
     video: "JKFGwq4qybk",
     images: []
@@ -116,6 +116,14 @@ document.querySelectorAll("[data-project]").forEach((item) => {
 document.querySelectorAll("[data-close-modal]").forEach((item) => item.addEventListener("click", closeProject));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && modal?.classList.contains("is-open")) closeProject();
+});
+
+// Duplication du bandeau pour un défilement fluide sur toute la largeur.
+document.querySelectorAll(".ticker div").forEach((ticker) => {
+  if (!ticker.dataset.looped) {
+    ticker.innerHTML = `${ticker.innerHTML} ${ticker.innerHTML}`;
+    ticker.dataset.looped = "true";
+  }
 });
 
 // Apparition progressive des éléments au défilement.
