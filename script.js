@@ -10,7 +10,7 @@ const projects = {
   theroof: {
     title: "THE ROOF",
     role: "COMMUNICATION & IDENTITÉ ÉVÉNEMENTIELLE · MONS · 2026",
-    description: "The Roof est un concept événementiel dédié à la musique électronique, avec une esthétique inspirée des scènes house et des destinations festives. Des Rave & Run aux Open Air, je participe à construire son identité, sa direction artistique et sa communication.",
+    description: "The Roof est un concept événementiel dédié à la musique électronique. L’univers s’inspire des scènes house et techno, avec des formats Rave & Run et Open Air. Je participe à construire son identité, sa direction artistique et sa communication.",
     tags: ["Événement électro & sportif", "Rave & Run", "Open Air", "Communication"],
     images: ["the-roof-logo.png"]
   },
