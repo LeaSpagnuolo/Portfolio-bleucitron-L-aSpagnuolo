@@ -1167,3 +1167,191 @@ body.modal-open{overflow:hidden!important}
   .intro-band .band-grid h2::after{right:4%;font-size:34px}
   .experience:nth-child(odd)::after{display:none}
 }
+
+
+/* COULISSES — dernière retouche de rythme + composition plus personnelle */
+@media(min-width:801px){
+  .intro-band{
+    min-height:clamp(610px,calc(88vh - 95px),795px)!important;
+  }
+  .intro-band .band-grid{
+    padding:clamp(43px,6.2vh,74px) 0!important;
+  }
+}
+@media(max-width:800px){
+  .intro-band .band-grid{padding:44px 0!important}
+}
+@media(max-width:600px){
+  .intro-band .band-grid{padding:36px 0!important}
+}
+
+/* Un univers qui raconte aussi la personne derrière le portfolio. */
+.intro-band{
+  background-color:#e8f5a5!important;
+  background-image:
+    radial-gradient(circle at 8% 18%,rgba(23,57,232,.12) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 92% 78%,rgba(23,57,232,.12) 0 2px,transparent 2.5px)!important;
+  background-size:17px 17px,19px 19px!important;
+}
+.intro-band .band-grid h2{
+  isolation:isolate;
+  z-index:1;
+  max-width:680px;
+  padding:clamp(12px,1.8vw,22px) 0 12px!important;
+  text-wrap:balance;
+}
+.intro-band .band-grid h2::before{
+  content:"200+ ARTISTES · 10 FESTIVALS";
+  position:absolute;
+  z-index:3;
+  top:-29px;
+  left:2px;
+  display:inline-block;
+  width:max-content;
+  max-width:90%;
+  padding:9px 13px 8px;
+  background:#1739e8;
+  color:#eaff00;
+  border:2px solid #101010;
+  box-shadow:4px 4px 0 #101010;
+  font:700 10px var(--mono);
+  letter-spacing:.11em;
+  transform:rotate(-3deg);
+}
+.intro-band .band-grid h2::after{
+  content:"✳";
+  position:absolute;
+  z-index:2;
+  right:2%;
+  bottom:-27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:clamp(58px,7vw,88px);
+  height:clamp(58px,7vw,88px);
+  border-radius:50%;
+  background:#eaff00;
+  color:#1739e8;
+  border:2px solid #101010;
+  box-shadow:5px 5px 0 #1739e8;
+  font-size:clamp(38px,4vw,55px);
+  line-height:1;
+  transform:rotate(12deg);
+}
+.intro-band .band-grid h2 span{
+  position:relative;
+  display:inline-block;
+  color:#1739e8!important;
+  text-shadow:2px 2px 0 rgba(255,255,255,.55);
+}
+.intro-band .band-grid h2 span::after{
+  content:"";
+  position:absolute;
+  left:0;right:-5px;bottom:-3px;
+  height:8px;
+  background:#eaff00;
+  border:1px solid #1739e8;
+  transform:rotate(-1.5deg);
+  z-index:-1;
+}
+.intro-band .band-text{
+  padding:18px 20px 16px 24px!important;
+  background:rgba(255,254,247,.46);
+  border:1px solid rgba(23,57,232,.45);
+  box-shadow:7px 7px 0 rgba(23,57,232,.16);
+  transform:rotate(.7deg);
+}
+.intro-band .band-text::before{
+  left:0!important;
+  width:6px!important;
+  background:#eaff00!important;
+  opacity:1!important;
+}
+.intro-band .band-text .small-note{
+  margin-top:19px!important;
+  padding:11px 12px!important;
+  background:#1739e8!important;
+  color:#fffef7!important;
+  border-left:4px solid #eaff00!important;
+}
+.intro-band .section-kicker span:first-child{
+  display:inline-block;
+  padding:5px 9px;
+  background:#eaff00;
+  color:#1739e8;
+  border:1px solid #1739e8;
+  box-shadow:2px 2px 0 #1739e8;
+  transform:rotate(-1deg);
+}
+.intro-band .section-kicker span:last-child{
+  padding:5px 0;
+  font-weight:700;
+}
+.intro-band::before{
+  content:"✳"!important;
+  left:3vw!important;
+  top:55%!important;
+  font-size:clamp(110px,17vw,230px)!important;
+  color:#1739e8!important;
+  opacity:.09!important;
+  transform:rotate(-18deg)!important;
+}
+.intro-band::after{
+  content:"PASSIONNÉE DE LIVE"!important;
+  top:23%!important;
+  right:3.5vw!important;
+  writing-mode:vertical-rl!important;
+  padding:10px 7px!important;
+  background:#eaff00!important;
+  color:#1739e8!important;
+  border:2px solid #1739e8!important;
+  box-shadow:4px 4px 0 #101010!important;
+  font-weight:700!important;
+  transform:rotate(3deg)!important;
+}
+.intro-band .ticker{
+  background:#eaff00!important;
+  color:#1739e8!important;
+  border-top:2px solid #1739e8!important;
+  border-bottom:2px solid #1739e8!important;
+  box-shadow:0 6px 0 rgba(23,57,232,.18)!important;
+  font-weight:700!important;
+  letter-spacing:.12em!important;
+}
+@media(max-width:800px){
+  .intro-band .band-grid h2{padding-top:30px!important}
+  .intro-band .band-grid h2::before{
+    top:-3px!important;
+    font-size:8px!important;
+    padding:7px 9px!important;
+  }
+  .intro-band .band-grid h2::after{
+    right:2%!important;
+    bottom:-22px!important;
+    width:48px!important;height:48px!important;
+    font-size:30px!important;
+  }
+  .intro-band .band-text{
+    padding:15px 15px 13px 19px!important;
+    transform:none!important;
+  }
+  .intro-band::after{
+    right:9px!important;
+    top:15%!important;
+    font-size:7px!important;
+  }
+}
+@media(max-width:600px){
+  .intro-band .band-grid h2::before{
+    font-size:7px!important;
+    letter-spacing:.06em!important;
+  }
+  .intro-band .band-grid h2::after{
+    right:1%!important;
+    bottom:-18px!important;
+    width:40px!important;height:40px!important;
+    font-size:25px!important;
+  }
+  .intro-band::after{display:none!important}
+  .intro-band .band-text{margin-top:12px!important}
+}
