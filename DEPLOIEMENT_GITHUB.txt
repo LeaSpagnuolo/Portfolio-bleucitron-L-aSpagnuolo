@@ -1,16 +1,7 @@
-DEPLOIEMENT DU PORTFOLIO BLEU CITRON
+1. Décompresser l'archive.
+2. Ouvrir le dépôt GitHub.
+3. Remplacer index.html, styles.css et script.js à la racine.
+4. Fusionner le dossier assets avec celui déjà présent : conserver les médias déjà téléversés dans assets/media.
+5. Valider avec Commit changes et attendre la mise à jour GitHub Pages.
 
-IMPORTANT : GitHub Pages ne publie pas un fichier ZIP directement.
-
-1. Décompressez ce ZIP sur votre ordinateur.
-2. Ouvrez le dossier décompressé : vous devez voir directement index.html, styles.css, script.js et le dossier assets.
-3. Dans votre dépôt GitHub, ouvrez le dossier racine (pas un sous-dossier).
-4. Cliquez sur Add file > Upload files.
-5. Glissez-déposez index.html, styles.css, script.js, README.md, DEPLOIEMENT_GITHUB.txt et le dossier assets (ou son contenu).
-6. Si GitHub demande de remplacer les fichiers existants, confirmez pour index.html, styles.css et script.js.
-7. NE SUPPRIMEZ PAS vos autres médias déjà présents dans assets/media : ajoutez-les/conservez-les.
-8. Cliquez sur Commit changes.
-
-La page d'accueil doit s'appeler exactement index.html et se trouver à la racine du dépôt publié par GitHub Pages.
-
-Le ZIP ne contient pas les photos de projets personnelles que vous ajoutez vous-même dans assets/media.
+Ne téléverser pas le ZIP lui-même : téléverser les fichiers décompressés.

@@ -257,3 +257,55 @@
 .hero>*,.intro-band>*,.production>*,.first-act>*,.toolbox>*,.spotify-playlist>*,.contact>*{position:relative;z-index:1}
 .hero::before,.hero::after,.intro-band::before,.intro-band::after,.production::before,.production::after,.first-act::before,.first-act::after,.toolbox::before,.toolbox::after,.spotify-playlist::before,.spotify-playlist::after,.contact::before,.contact::after{z-index:0}
 .photo-main.photo-video-hero iframe{position:relative;z-index:1}
+
+
+/* V6 — ajustements de composition et hiérarchie visuelle */
+.hero{min-height: min(940px, calc(100svh - 70px));padding-bottom:34px}
+.hero-grid{min-height:690px;align-items:center}
+.hero-visual{height:620px;min-height:560px;max-width:760px;width:100%;position:relative}
+.photo-main.photo-video-hero{width:42%;height:78%;left:3%;top:10%;z-index:3;box-shadow:none!important;border:7px solid var(--paper);}
+.photo-main.photo-video-hero .hero-video-embed{width:100%;height:100%;object-fit:cover}
+.photo-secondary{width:34%;height:49%;right:5%;top:4%;left:auto;z-index:2;box-shadow:none!important}
+.photo-tertiary{position:absolute;width:34%;height:49%;right:5%;bottom:3%;z-index:2;transform:rotate(3deg);padding:7px;background:var(--paper);border:1px solid var(--ink);box-shadow:none!important}
+.photo-secondary{transform:rotate(-3deg);padding:7px;background:var(--paper);border:1px solid var(--ink)}
+.photo-secondary img,.photo-tertiary img{width:100%;height:100%;display:block;object-fit:cover}
+.hero .photo img,.terrain-photo img,.modal-gallery img{filter:grayscale(1);transition:filter .35s ease}
+.hero .photo img:hover,.terrain-photo:hover img,.modal-gallery img:hover{filter:grayscale(0)}
+.hero .photo-video-hero iframe{filter:none}
+.band-grid{padding-top:76px;padding-bottom:100px}
+.band-grid h2{font-size:clamp(62px,8vw,112px);line-height:.83}
+.band-text .small-note{position:relative;display:block;right:auto;bottom:auto;width:100%;max-width:100%;margin:22px 0 0;padding:18px 20px;font-size:clamp(10px,.9vw,13px);line-height:1.55;transform:rotate(-.6deg);box-shadow:4px 4px 0 var(--ink)}
+/* Les photos restent sobres : fini les reliefs lourds et ombres épaisses. */
+.terrain-photo{box-shadow:none!important;border:1px solid var(--ink);transform:rotate(-2deg)}
+.terrain-photo-two{transform:rotate(2deg) translateY(18px)}
+.modal-gallery img,.modal-gallery .media-fallback{box-shadow:none!important;border:1px solid var(--ink)}
+/* Tags d'expérience : plus grands, plus libres et lisibles. */
+.modal-tags{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;max-width:600px}
+.modal-tags span{font-size:clamp(10px,1vw,13px)!important;line-height:1.15;padding:11px 15px!important;border:1.5px solid var(--ink);background:var(--acid);color:var(--blue);box-shadow:2px 2px 0 var(--ink);transform:rotate(-1deg)}
+.modal-tags span:nth-child(2n){background:var(--lime);transform:rotate(1.5deg)}
+.modal-tags span:nth-child(3n){background:var(--paper);transform:rotate(-2deg)}
+.modal-kicker{display:inline-block;background:var(--acid);color:var(--blue);padding:10px 15px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);font-size:11px!important}
+/* Mes essentiels reste la section compétences. Playlist uniquement dans l'onglet latéral. */
+.music-tab{position:fixed;right:0;top:44%;z-index:1000;border:1.5px solid var(--ink);border-right:0;background:var(--acid);color:var(--blue);padding:15px 12px;font:700 10px/1.35 'DM Mono',monospace;letter-spacing:.04em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:-4px 4px 0 var(--ink);cursor:pointer}
+.music-tab span{font-size:20px;margin-top:8px}
+.music-drawer{position:fixed;z-index:1001;top:0;right:0;width:min(440px,92vw);height:100dvh;padding:54px 26px 28px;background:var(--lime);border-left:2px solid var(--ink);box-shadow:-12px 0 0 rgba(21,56,232,.16);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.music-drawer.is-open{transform:translateX(0)}
+.music-drawer h2{font-size:clamp(42px,8vw,66px);line-height:.86;letter-spacing:-.07em;margin:20px 0 26px;color:var(--ink)}
+.music-drawer h2 em{font-style:normal;color:var(--blue)}
+.music-drawer iframe{display:block;border:0;border-radius:12px;max-width:100%}
+.music-close{position:absolute;right:18px;top:14px;border:1.5px solid var(--ink);background:var(--acid);width:38px;height:38px;font-size:27px;cursor:pointer}
+body.music-open{overflow:hidden}
+/* Suppression du papier pointillé intégral et correction du mot FRANÇAIS. */
+.contact{background-image:none!important}
+.languages{position:relative;z-index:2}
+.languages i{position:relative;display:inline-block;margin:0 8px}
+.languages i::after{content:none!important}
+@media(max-width:900px){.hero{min-height:0}.hero-grid{min-height:0}.hero-visual{height:560px;min-height:500px}}
+@media(max-width:760px){.hero{padding-bottom:25px}.hero-grid{min-height:0}.hero-visual{height:500px;min-height:470px;width:100%}.photo-main.photo-video-hero{width:45%;height:76%;left:2%;top:11%}.photo-secondary,.photo-tertiary{width:39%;height:46%;right:2%}.photo-secondary{top:2%}.photo-tertiary{bottom:2%}.band-grid{padding-top:52px;padding-bottom:65px}.band-grid h2{font-size:clamp(52px,12vw,82px)}.band-text .small-note{font-size:10px;padding:14px}.music-tab{top:auto;bottom:22%;padding:12px 9px;font-size:8px}.terrain-photo,.terrain-photo-two{box-shadow:none!important}}
+@media(max-width:480px){.hero-visual{height:420px;min-height:400px}.photo-main.photo-video-hero{width:47%;height:72%;left:1%;top:13%}.photo-secondary,.photo-tertiary{width:40%;height:43%;right:1%}.hero-sticker-one{z-index:5}.band-grid{padding-top:42px;padding-bottom:55px}.music-drawer{padding:52px 18px 24px}.modal-tags{gap:9px}.modal-tags span{font-size:10px!important;padding:9px 11px!important}}
+/* Dernier réglage : cadrage photo 4:5 et rendu noir & blanc sur toutes les photos. */
+.photo-secondary,.photo-tertiary{height:auto;aspect-ratio:4/5}
+.photo-secondary img,.photo-tertiary img{aspect-ratio:4/5}
+.photo img,.terrain-photo img,.modal-gallery img{filter:grayscale(1)}
+.photo:hover img,.terrain-photo:hover img,.modal-gallery img:hover{filter:grayscale(0)}
+@media(max-width:760px){.photo-secondary,.photo-tertiary{height:auto;aspect-ratio:4/5}}

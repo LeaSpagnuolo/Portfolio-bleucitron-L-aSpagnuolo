@@ -97,8 +97,9 @@ function openProject(key) {
     const videoWrap = document.createElement("div");
     videoWrap.className = "project-video project-video-vertical";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?playsinline=1&rel=0`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?playsinline=1&rel=0&enablejsapi=1&mute=1`;
     iframe.title = `${project.title} — vidéo verticale`;
+    iframe.className = "project-video-vertical-frame";
     iframe.loading = "lazy";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -110,7 +111,7 @@ function openProject(key) {
     const video = document.createElement("div");
     video.className = "project-video";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(project.video)}`;
+    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(project.video)}?playsinline=1&rel=0`;
     iframe.title = `${project.title} — vidéo du projet`;
     iframe.loading = "lazy";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -212,3 +213,86 @@ document.querySelectorAll("img").forEach((img) => {
     }
   });
 });
+
+
+// Onglet latéral « Découvre-moi en musique ».
+const musicTab = document.querySelector('#music-tab');
+const musicDrawer = document.querySelector('#music-drawer');
+const musicClose = document.querySelector('#music-close');
+function setMusicDrawer(open) {
+  if (!musicTab || !musicDrawer) return;
+  musicDrawer.classList.toggle('is-open', open);
+  musicDrawer.setAttribute('aria-hidden', String(!open));
+  musicTab.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('music-open', open);
+}
+musicTab?.addEventListener('click', () => setMusicDrawer(!musicDrawer.classList.contains('is-open')));
+musicClose?.addEventListener('click', () => setMusicDrawer(false));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMusicDrawer(false); });
+
+// Les vidéos YouTube démarrent avec le son uniquement pendant le survol/focus du cadre.
+// Elles sont mises en pause et coupées dès que le cadre quitte le viewport ou perd le survol.
+(function setupHoverVideoSound() {
+  const heroFrame = document.querySelector('.hero-video-embed');
+  if (!heroFrame) return;
+  let apiReady = false;
+  const players = new Map();
+  const active = new Set();
+  const frameToPlayer = new WeakMap();
+  function loadApi() {
+    if (window.YT?.Player) { apiReady = true; initPlayers(); return; }
+    if (document.querySelector('script[data-youtube-iframe-api]')) return;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.dataset.youtubeIframeApi = 'true';
+    document.head.append(tag);
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { previous?.(); apiReady = true; initPlayers(); };
+  }
+  function attachFrame(frame) {
+    if (!frame || frame.dataset.soundReady) return;
+    frame.dataset.soundReady = 'true';
+    const start = () => {
+      const player = frameToPlayer.get(frame);
+      if (!player) return;
+      active.add(frame);
+      try { player.unMute(); player.setVolume(75); player.playVideo(); } catch (_) {}
+    };
+    const stop = () => {
+      const player = frameToPlayer.get(frame);
+      active.delete(frame);
+      if (!player) return;
+      try { player.mute(); player.pauseVideo(); } catch (_) {}
+    };
+    const host = frame.closest('.photo-video-hero, .project-video-vertical') || frame.parentElement;
+    host.addEventListener('pointerenter', start);
+    host.addEventListener('pointerleave', stop);
+    host.addEventListener('focusin', start);
+    host.addEventListener('focusout', stop);
+    frame._stopHoverSound = stop;
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (!entry.isIntersecting) stop(); });
+    }, { threshold: 0.12 });
+    visibility.observe(host);
+  }
+  function initPlayers() {
+    if (!apiReady) return;
+    document.querySelectorAll('iframe.hero-video-embed, iframe.project-video-vertical-frame').forEach(frame => {
+      if (frameToPlayer.has(frame)) return;
+      if (!frame.id) frame.id = `yt-hover-${Math.random().toString(36).slice(2)}`;
+      try {
+        const player = new YT.Player(frame.id, { events: { onReady: event => { frameToPlayer.set(frame, event.target); event.target.mute(); attachFrame(frame); } } });
+      } catch (_) {}
+    });
+  }
+  // Hero is present at initial load; project iframe is registered when its modal opens.
+  loadApi();
+  const observer = new MutationObserver(() => {
+    if (apiReady) initPlayers();
+    const modal = document.querySelector('.project-modal');
+    if (modal && !modal.classList.contains('is-open')) {
+      document.querySelectorAll('iframe.project-video-vertical-frame').forEach(frame => frame._stopHoverSound?.());
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
