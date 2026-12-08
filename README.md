@@ -16,8 +16,8 @@ Respecter exactement les noms et la casse :
 
 | Fichier | Utilisation |
 |---|---|
-| `hero-video.mov` | Hero — troisième média du collage |
-| `ardentes-video.mov` | Les Ardentes — vidéo portrait |
+| Vidéo YouTube Shorts `sPxFTwQtieg` | Hero — troisième média du collage (intégrée, aucun fichier à ajouter) |
+| Vidéo YouTube Shorts `OHnAiziEpOs` | Les Ardentes — vidéo portrait (intégrée, aucun fichier à ajouter) |
 | `ardente-01.jpeg` | Les Ardentes — photo 1 |
 | `ardentes-02.jpg` | Les Ardentes — photo 2 |
 | `ardentes-03.jpg` | Les Ardentes — photo 3 |
@@ -42,8 +42,6 @@ Les médias ne sont pas inclus dans cette archive : ils restent dans ton reposit
 ## Chemins des médias
 Le code accepte les photos dans `assets/` ou dans `assets/media/` : il essaie automatiquement l'autre emplacement si le premier ne répond pas. Pour éviter toute ambiguïté, garde idéalement tous les médias dans `assets/media/` avec les noms exacts ci-dessous. Les extensions et majuscules doivent correspondre.
 
-- `hero-video.mov`
-- `ardentes-video.mov`
 - `ardente-01.jpeg`
 - `ardentes-02.jpg`
 - `ardentes-03.jpg`
@@ -55,3 +53,10 @@ Le code accepte les photos dans `assets/` ou dans `assets/media/` : il essaie au
 - `premiere-action-02.jpg`
 
 Pour les vidéos, un fichier MP4 encodé en H.264 est le format le plus fiable sur les navigateurs. Si tu conserves les `.mov`, leur codec doit être compatible avec le navigateur.
+
+## Liens vidéo intégrés
+- Hero : https://youtube.com/shorts/sPxFTwQtieg
+- Les Ardentes : https://youtube.com/shorts/OHnAiziEpOs
+- La Conception : vidéo YouTube intégrée au format paysage 16:9.
+
+Les vidéos Shorts sont intégrées directement depuis YouTube : aucun fichier `.mov` ou `.mp4` n'est nécessaire pour ces deux emplacements.

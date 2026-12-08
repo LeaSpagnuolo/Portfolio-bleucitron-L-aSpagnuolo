@@ -90,3 +90,41 @@
  .skills-grid>div{min-height:175px;padding:19px 13px 16px}
 }
 @media(max-width:480px){.skills-grid>div{min-height:0;padding:18px 11px 15px}.skills-grid p{font-size:10px}.band-grid h2{font-size:clamp(43px,11vw,60px)}}
+
+
+/* CORRECTIONS FINALES — médias, fiches et lisibilité */
+/* Les Shorts YouTube restent verticaux dans leurs cadres, sans déformation. */
+.hero-visual .hero-video-embed{display:block;width:100%;height:100%;border:0;object-fit:cover;background:#111}
+.photo-small.photo-video{overflow:hidden}
+.modal-panel[data-project="ardentes"] .modal-layout{display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.modal-panel[data-project="ardentes"] .modal-copy{width:100%;flex:0 0 auto}
+.modal-panel[data-project="ardentes"] .modal-description{max-width:none;width:100%}
+.modal-panel[data-project="ardentes"] .modal-gallery{display:grid;grid-template-columns:minmax(150px,.62fr) minmax(0,1.38fr);grid-template-rows:minmax(0,1fr);gap:12px;height:clamp(300px,44vh,390px);max-height:none;overflow:hidden}
+.modal-panel[data-project="ardentes"] .project-video-vertical{grid-column:1;grid-row:1;width:100%;height:100%;aspect-ratio:9/16;max-width:230px;justify-self:center;align-self:stretch}
+.modal-panel[data-project="ardentes"] .project-video-vertical iframe{display:block;width:100%;height:100%;border:0}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:100%;min-height:0;overflow:hidden}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{width:100%;height:100%;min-width:0;min-height:0;max-height:none;aspect-ratio:3/4;object-fit:cover}
+/* La Conception garde strictement le format paysage 16:9. */
+.modal-panel[data-project="conception"] .modal-layout{display:flex;flex-direction:column;align-items:stretch;gap:14px;overflow:visible}
+.modal-panel[data-project="conception"] .modal-copy{width:100%;max-width:none;flex:0 0 auto}
+.modal-panel[data-project="conception"] .modal-description{width:100%;max-width:none}
+.modal-panel[data-project="conception"] .modal-gallery{display:block;width:100%;overflow:visible}
+.modal-panel[data-project="conception"] .project-video{width:100%;max-width:900px;margin:0 auto;aspect-ratio:16/9;height:auto;max-height:none}
+.modal-panel[data-project="conception"] .project-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Numéros d'expériences traités comme de vrais stickers. */
+.exp-number{justify-self:start;display:inline-grid;place-items:center;min-width:43px;height:36px;padding:0 9px;margin-top:1px;background:var(--acid);color:var(--blue);border:1.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);font-weight:800;transform:rotate(-5deg);font-size:11px}
+.experience:nth-child(even) .exp-number{background:var(--blue);color:var(--acid);transform:rotate(4deg);box-shadow:3px 4px 0 var(--acid)}
+/* Contact plus compact, avec trame de points discrète et texte mobilité lisible. */
+.contact{padding-top:24px;padding-bottom:12px;overflow:hidden;background-color:#dce7ff;background-image:radial-gradient(#2946e8 0.8px,transparent 0.8px);background-size:17px 17px;background-position:8px 8px}
+.contact-wrap{padding:42px 0 42px;gap:7vw}
+.contact-text{margin-top:20px}
+.mobility{max-width:520px;font-family:var(--sans);font-size:clamp(14px,1.25vw,17px);font-weight:700;line-height:1.35;letter-spacing:-.015em;padding:12px 15px;background:var(--acid);color:var(--blue);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:760px){
+ .modal-panel[data-project="ardentes"] .modal-gallery{display:flex;flex-direction:column;height:auto;max-height:none;overflow:visible}
+ .modal-panel[data-project="ardentes"] .project-video-vertical{width:min(100%,220px);height:auto;aspect-ratio:9/16;align-self:center}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid{width:100%;height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;overflow:visible}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{height:auto;aspect-ratio:3/4}
+ .contact-wrap{padding:34px 0 34px;gap:26px}
+ .contact{padding-bottom:8px}
+ .mobility{font-size:14px;max-width:100%}
+}

@@ -5,7 +5,7 @@ const projects = {
     role: "STAGE — COMMUNICATION & CAMPING · LIÈGE · JANVIER À JUILLET 2026",
     description: "Au Camping des Ardentes, j’ai participé à la communication d’une expérience à part entière du festival. Community management, création de contenus, coordination et réflexion autour de l’expérience festivaliers : un stage très terrain, au rythme du festival.",
     tags: ["Community management", "Création de contenu", "Festival", "Coordination"],
-    videoFile: "ardentes-video.mov",
+    videoShort: "OHnAiziEpOs",
     images: ["ardente-01.jpeg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.JPG"]
   },
   theroof: {
@@ -51,6 +51,15 @@ const tags = document.querySelector("#modal-tags");
 const gallery = document.querySelector("#modal-gallery");
 let previousFocus = null;
 
+// Essaie plusieurs emplacements et variantes d'extension/casse pour les médias ajoutés sur GitHub.
+function mediaCandidates(filename) {
+  const stem = filename.replace(/\.(jpe?g|png|webp)$/i, "");
+  const ext = (filename.match(/\.[^.]+$/) || [""])[0];
+  const extensions = [...new Set([ext, ".jpg", ".jpeg", ".JPG", ".JPEG", ".png", ".PNG"])].filter(Boolean);
+  const names = [...new Set(extensions.flatMap((extension) => [`${stem}${extension}`, `${stem.toLowerCase()}${extension.toLowerCase()}`]))];
+  return [...new Set(names.flatMap((name) => [`/assets/media/${name}`, `/assets/${name}`, `assets/media/${name}`, `assets/${name}`]))];
+}
+
 function openProject(key) {
   const project = projects[key];
   if (!project || !modal) return;
@@ -66,37 +75,28 @@ function openProject(key) {
     return span;
   }));
   gallery.replaceChildren();
-  const photoGrid = project.videoFile ? document.createElement("div") : gallery;
-  if (project.videoFile) photoGrid.className = "ardentes-photo-grid";
+  const photoGrid = project.videoShort ? document.createElement("div") : gallery;
+  if (project.videoShort) photoGrid.className = "ardentes-photo-grid";
   gallery.dataset.count = String(project.images.length);
   gallery.className = `modal-gallery gallery-${key}`;
-  if (project.videoFile) {
+  if (project.videoShort) {
     const videoWrap = document.createElement("div");
-    videoWrap.className = "project-video project-video-file";
-    const video = document.createElement("video");
-    video.src = `assets/media/${project.videoFile}`;
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.poster = "assets/interview-event.jpg";
-    video.setAttribute("aria-label", `${project.title} — vidéo portrait`);
-    video.addEventListener("error", () => {
-      if (!video.dataset.triedRoot) {
-        video.dataset.triedRoot = "true";
-        video.src = `assets/${project.videoFile}`;
-        video.load();
-      } else {
-        videoWrap.classList.add("media-unavailable");
-      }
-    });
-    videoWrap.append(video);
+    videoWrap.className = "project-video project-video-vertical";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?playsinline=1&rel=0`;
+    iframe.title = `${project.title} — vidéo verticale`;
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    videoWrap.append(iframe);
     gallery.append(videoWrap);
   }
   if (project.video) {
     const video = document.createElement("div");
     video.className = "project-video";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.video)}`;
+    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(project.video)}`;
     iframe.title = `${project.title} — vidéo du projet`;
     iframe.loading = "lazy";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -107,16 +107,19 @@ function openProject(key) {
   }
   project.images.forEach((filename, index) => {
     const img = document.createElement("img");
-    img.src = `assets/media/${filename}`;
+    const candidates = mediaCandidates(filename);
+    img.dataset.mediaCandidate = "0";
+    img.src = candidates[0];
     img.alt = `${project.title} — visuel ${index + 1}`;
     img.loading = "eager";
     img.decoding = "async";
     img.dataset.filename = filename;
     img.style.aspectRatio = "auto";
     img.onerror = () => {
-      if (!img.dataset.triedRoot) {
-        img.dataset.triedRoot = "true";
-        img.src = `assets/${filename}`;
+      const next = Number(img.dataset.mediaCandidate || 0) + 1;
+      if (next < candidates.length) {
+        img.dataset.mediaCandidate = String(next);
+        img.src = candidates[next];
         return;
       }
       const fallback = document.createElement("div");
@@ -129,7 +132,7 @@ function openProject(key) {
     };
     photoGrid.append(img);
   });
-  if (project.videoFile) gallery.append(photoGrid);
+  if (project.videoShort) gallery.append(photoGrid);
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -184,11 +187,14 @@ if ('IntersectionObserver' in window) {
 // Compatibilité des chemins médias : essaie assets/media/ si le fichier n'est pas à la racine de assets/.
 document.querySelectorAll("img").forEach((img) => {
   if (img.closest(".modal-gallery")) return;
+  const filename = img.getAttribute("src").split("/").pop();
+  const candidates = mediaCandidates(filename);
+  img.dataset.mediaCandidate = "0";
   img.addEventListener("error", () => {
-    if (img.dataset.pathFallback) return;
-    img.dataset.pathFallback = "true";
-    const clean = img.getAttribute("src").replace(/^\.\//, "");
-    const filename = clean.split("/").pop();
-    img.src = clean.startsWith("assets/media/") ? `assets/${filename}` : `assets/media/${filename}`;
+    const next = Number(img.dataset.mediaCandidate || 0) + 1;
+    if (next < candidates.length) {
+      img.dataset.mediaCandidate = String(next);
+      img.src = candidates[next];
+    }
   });
 });
