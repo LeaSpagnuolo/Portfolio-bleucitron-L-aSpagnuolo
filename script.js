@@ -6,7 +6,7 @@ const projects = {
     description: "Au Camping des Ardentes, j’ai participé à la communication d’une expérience à part entière du festival. Community management, création de contenus, coordination et réflexion autour de l’expérience festivaliers : un stage très terrain, au rythme du festival.",
     tags: ["Community management", "Création de contenu", "Festival", "Coordination"],
     videoFile: "ardentes-video.mov",
-    images: ["ardentes-01.jpg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.jpg"]
+    images: ["ardente-01.jpeg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.JPG"]
   },
   theroof: {
     title: "THE ROOF",

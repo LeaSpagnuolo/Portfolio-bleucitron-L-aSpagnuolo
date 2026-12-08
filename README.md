@@ -41,10 +41,10 @@ Ne renomme pas les fichiers sans adapter les chemins dans le HTML ou `script.js`
 
 - `hero-video.mov`
 - `ardentes-video.mov`
-- `ardentes-01.jpg`
+- `ardente-01.jpeg`
 - `ardentes-02.jpg`
 - `ardentes-03.jpg`
-- `ardentes-04.jpg`
+- `ardentes-04.JPG`
 - `the-roof-logo.png`
 - `chant-eole-01.jpg`
 - `dansaert-01.jpg`
@@ -52,3 +52,26 @@ Ne renomme pas les fichiers sans adapter les chemins dans le HTML ou `script.js`
 La vidéo des Ardentes est affichée sous le texte, à gauche des quatre photos en grille 2 × 2 sur ordinateur. Sur mobile, les médias s'empilent pour rester lisibles. La fiche La Conception conserve sa vidéo YouTube déjà configurée.
 
 Pour une lecture MOV la plus compatible possible, privilégier un encodage vidéo H.264 et audio AAC. La lecture automatique de la Hero est muette, en boucle et sans contrôles.
+
+
+## Médias à ajouter dans `assets/media/`
+
+- `hero-video.mov` — vidéo de la page d'accueil.
+- `ardentes-video.mov` — vidéo portrait des Ardentes.
+- `ardente-01.jpeg`, `ardentes-02.jpg`, `ardentes-03.jpg`, `ardentes-04.JPG` — photos de la fiche Les Ardentes (noms respectés exactement).
+- `premiere-action-01.jpg` et `premiere-action-02.jpg` — deux photos de Léa en action pour la section « Première partie ».
+- `the-roof-logo.png` — visuel unique de The Roof.
+- `chant-eole-01.jpg` — photo de Chant d'Éole.
+- `dansaert-01.jpg` — photo de Dansaert Athletics.
+
+Les deux photos du Hero déjà présentes restent dans `assets/` : `lea-festival.jpg` et `interview-event.jpg`.
+
+
+## Médias — noms exacts utilisés par le code
+
+Dans `assets/media/` :
+- Les Ardentes : `ardentes-video.mov`, `ardente-01.jpeg`, `ardentes-02.jpg`, `ardentes-03.jpg`, `ardentes-04.JPG`
+- The Roof : `the-roof-logo.png`
+- Première partie : `premiere-action-01.jpg`, `premiere-action-02.jpg`
+
+Les quatre photos des Ardentes sont présentées en grille portrait 2 × 2, à droite de la vidéo verticale sur ordinateur. Sur mobile, la vidéo passe au-dessus de la grille. Les deux photos de Première partie sont bien des fichiers JPG.
