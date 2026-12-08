@@ -53,11 +53,25 @@ let previousFocus = null;
 
 // Essaie plusieurs emplacements et variantes d'extension/casse pour les médias ajoutés sur GitHub.
 function mediaCandidates(filename) {
+  const aliases = {
+    "ardente-01.jpeg": ["ardentes-01.jpeg", "ardentes-01.jpg", "ardente-01.jpg", "ardentes-1.jpeg", "ardente-1.jpeg"],
+    "ardentes-02.jpg": ["ardente-02.jpg", "ardentes-02.jpeg"],
+    "ardentes-03.jpg": ["ardente-03.jpg", "ardentes-03.jpeg"],
+    "ardentes-04.JPG": ["ardente-04.jpg", "ardentes-04.jpg", "ardentes-04.jpeg"]
+  };
+  const variants = [filename, ...(aliases[filename] || [])];
+  const expanded = variants.flatMap((variant) => {
+    const stem = variant.replace(/\.(jpe?g|png|webp)$/i, "");
+    const ext = (variant.match(/\.[^.]+$/) || [""])[0];
+    const extensions = [...new Set([ext, ".jpg", ".jpeg", ".JPG", ".JPEG", ".png", ".PNG"])].filter(Boolean);
+    return extensions.flatMap((extension) => [`${stem}${extension}`, `${stem.toLowerCase()}${extension.toLowerCase()}`]);
+  });
   const stem = filename.replace(/\.(jpe?g|png|webp)$/i, "");
   const ext = (filename.match(/\.[^.]+$/) || [""])[0];
   const extensions = [...new Set([ext, ".jpg", ".jpeg", ".JPG", ".JPEG", ".png", ".PNG"])].filter(Boolean);
   const names = [...new Set(extensions.flatMap((extension) => [`${stem}${extension}`, `${stem.toLowerCase()}${extension.toLowerCase()}`]))];
-  return [...new Set(names.flatMap((name) => [`/assets/media/${name}`, `/assets/${name}`, `assets/media/${name}`, `assets/${name}`]))];
+  const allNames = [...new Set([...expanded, ...names])];
+  return [...new Set(allNames.flatMap((name) => [`/assets/media/${name}`, `/assets/${name}`, `assets/media/${name}`, `assets/${name}`]))];
 }
 
 function openProject(key) {

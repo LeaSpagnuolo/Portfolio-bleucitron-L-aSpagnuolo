@@ -60,3 +60,12 @@ Pour les vidéos, un fichier MP4 encodé en H.264 est le format le plus fiable s
 - La Conception : vidéo YouTube intégrée au format paysage 16:9.
 
 Les vidéos Shorts sont intégrées directement depuis YouTube : aucun fichier `.mov` ou `.mp4` n'est nécessaire pour ces deux emplacements.
+
+## Dernières modifications (V4)
+- La vidéo Hero utilise le Short YouTube `sPxFTwQtieg` dans le grand cadre vertical 9:16.
+- La fiche Les Ardentes utilise le Short YouTube `OHnAiziEpOs` en 9:16.
+- Les quatre photos des Ardentes sont cadrées en 4:5. Le code teste plusieurs variantes de nom pour la première photo (`ardente-01` / `ardentes-01`, `.jpg` / `.jpeg`, majuscules/minuscules) dans `assets/media/` et `assets/`.
+- Les numéros des expériences et le repère « EXPÉRIENCE / 01 » dans les fiches sont affichés en stickers plus visibles.
+- Ajout d'un onglet Playlist avec le lecteur Spotify fourni.
+
+Les vidéos YouTube et la playlist Spotify nécessitent une connexion internet pour s'afficher.
