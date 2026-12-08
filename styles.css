@@ -1704,3 +1704,32 @@ body.modal-open{overflow:hidden!important}
   .coulisses-sticker span{font-size:17px!important}
   .coulisses-sticker b{font-size:6px!important}
 }
+
+
+/* VIDÉO HERO — deuxième visuel, au même format que la photo. */
+.hero-visual .photo-video{position:relative!important;isolation:isolate!important}
+.hero-visual .hero-video{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;filter:grayscale(1);transition:filter .45s ease,transform .6s ease}
+.hero-visual .photo-video:hover .hero-video{filter:grayscale(0);transform:scale(1.045)}
+.hero-visual .video-label{position:absolute;left:8px;bottom:8px;z-index:5;display:inline-block;padding:6px 8px;background:#eaff00;color:#1739e8;border:1px solid #101010;box-shadow:2px 2px 0 #101010;font:700 9px/1.1 'DM Mono',monospace;letter-spacing:.04em;transform:rotate(-2deg)}
+
+/* ARDENTES — texte d'abord, puis vidéo portrait à gauche et photos à droite. */
+.modal-panel[data-project="ardentes"] .modal-layout{display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important}
+.modal-panel[data-project="ardentes"] .modal-copy{width:100%!important}
+.modal-panel[data-project="ardentes"] .modal-description{max-width:100%!important;margin:0!important}
+.modal-panel[data-project="ardentes"] .modal-tags{margin:10px 0 0!important}
+.modal-panel[data-project="ardentes"] .modal-gallery{display:grid!important;grid-template-columns:minmax(150px,.72fr) minmax(0,1.28fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;width:100%!important;margin:0!important}
+.modal-panel[data-project="ardentes"] .project-video-file{grid-column:1!important;grid-row:1 / span 2!important;min-width:0!important;min-height:0!important;aspect-ratio:3/4!important;max-height:clamp(210px,35vh,330px)!important;align-self:stretch!important;overflow:hidden!important;background:#111!important}
+.modal-panel[data-project="ardentes"] .project-video-file video{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid{display:grid!important;grid-column:2!important;grid-row:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;min-height:0!important}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img{width:100%!important;height:100%!important;min-height:0!important;max-height:clamp(100px,17vh,160px)!important;aspect-ratio:4/5!important;object-fit:cover!important}
+.modal-panel[data-project="ardentes"] .modal-footnote{margin-top:8px!important}
+@media(max-width:800px){
+ .modal-panel[data-project="ardentes"] .modal-gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+ .modal-panel[data-project="ardentes"] .project-video-file{grid-column:1 / -1!important;grid-row:auto!important;width:min(100%,300px)!important;max-height:55vh!important;aspect-ratio:3/4!important;justify-self:center!important}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-column:1 / -1!important;grid-row:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid img{max-height:220px!important;height:auto!important;aspect-ratio:4/5!important}
+}
+@media(min-width:801px){
+ .modal-panel[data-project="ardentes"]{max-height:min(92svh,900px)!important;padding:clamp(20px,2.4vw,34px)!important;overflow:hidden!important}
+ .modal-panel[data-project="ardentes"] .modal-gallery{max-height:36vh!important}
+}

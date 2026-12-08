@@ -6,7 +6,9 @@ Version regroupée pour mise en ligne sur GitHub Pages.
 - `index.html` : contenu du portfolio, avec les mini-descriptions harmonisées dans « En production ».
 - `styles.css` : identité visuelle et mise en page responsive.
 - `script.js` : ouverture des fiches projets, galeries et vidéo de La Conception.
-- `assets/lea-festival.jpg` et `assets/interview-event.jpg` : visuels de la Hero.
+- `assets/lea-festival.jpg` : photo de la Hero.
+- `assets/media/hero-video.mov` : vidéo de la Hero (lecture automatique, muette et en boucle).
+- `assets/media/ardentes-video.mov` : vidéo portrait des Ardentes, affichée à gauche de la galerie photo.
 - `assets/CV_Lea_Spagnuolo.pdf` : CV téléchargeable.
 - `assets/media/` : dossier où déposer les photos et le logo des projets.
 
@@ -33,3 +35,20 @@ Ne renomme pas les fichiers sans adapter les chemins dans le HTML ou `script.js`
 
 
 **Important :** les photos originales des projets ne sont pas présentes dans le dossier reçu pour cette mise à jour. Elles doivent être copiées dans `assets/media/` avec les noms exacts du tableau ci-dessus. Les deux photos de la bannière sont bien incluses dans `assets/`.
+
+
+## Médias à ajouter dans `assets/media/`
+
+- `hero-video.mov`
+- `ardentes-video.mov`
+- `ardentes-01.jpg`
+- `ardentes-02.jpg`
+- `ardentes-03.jpg`
+- `ardentes-04.jpg`
+- `the-roof-logo.png`
+- `chant-eole-01.jpg`
+- `dansaert-01.jpg`
+
+La vidéo des Ardentes est affichée sous le texte, à gauche des quatre photos en grille 2 × 2 sur ordinateur. Sur mobile, les médias s'empilent pour rester lisibles. La fiche La Conception conserve sa vidéo YouTube déjà configurée.
+
+Pour une lecture MOV la plus compatible possible, privilégier un encodage vidéo H.264 et audio AAC. La lecture automatique de la Hero est muette, en boucle et sans contrôles.

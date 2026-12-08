@@ -5,7 +5,8 @@ const projects = {
     role: "STAGE — COMMUNICATION & CAMPING · LIÈGE · JANVIER À JUILLET 2026",
     description: "Au Camping des Ardentes, j’ai participé à la communication d’une expérience à part entière du festival. Community management, création de contenus, coordination et réflexion autour de l’expérience festivaliers : un stage très terrain, au rythme du festival.",
     tags: ["Community management", "Création de contenu", "Festival", "Coordination"],
-    images: ["ardentes-01.jpeg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.JPG"]
+    videoFile: "ardentes-video.mov",
+    images: ["ardentes-01.jpg", "ardentes-02.jpg", "ardentes-03.jpg", "ardentes-04.jpg"]
   },
   theroof: {
     title: "THE ROOF",
@@ -65,8 +66,22 @@ function openProject(key) {
     return span;
   }));
   gallery.replaceChildren();
+  const photoGrid = project.videoFile ? document.createElement("div") : gallery;
+  if (project.videoFile) photoGrid.className = "ardentes-photo-grid";
   gallery.dataset.count = String(project.images.length);
   gallery.className = `modal-gallery gallery-${key}`;
+  if (project.videoFile) {
+    const videoWrap = document.createElement("div");
+    videoWrap.className = "project-video project-video-file";
+    const video = document.createElement("video");
+    video.src = `assets/media/${project.videoFile}`;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", `${project.title} — vidéo portrait`);
+    videoWrap.append(video);
+    gallery.append(videoWrap);
+  }
   if (project.video) {
     const video = document.createElement("div");
     video.className = "project-video";
@@ -91,8 +106,9 @@ function openProject(key) {
       img.remove();
       gallery.classList.add("has-missing-media");
     };
-    gallery.append(img);
+    photoGrid.append(img);
   });
+  if (project.videoFile) gallery.append(photoGrid);
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
