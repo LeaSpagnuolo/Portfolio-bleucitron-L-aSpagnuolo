@@ -991,3 +991,179 @@ body.modal-open{overflow:hidden!important}
     margin:0 auto!important;
   }
 }
+
+
+/* FINITION DA — proportions resserrées et identité plus affirmée */
+/* Desktop : réduire le hero d'environ 3–4 cm sans toucher au mobile. */
+@media(min-width:801px){
+  .hero{
+    min-height:clamp(700px,calc(112vh - 120px),960px)!important;
+    padding-bottom:22px!important;
+  }
+  .hero-grid{
+    min-height:clamp(590px,calc(91vh - 120px),780px)!important;
+    padding-top:20px!important;
+    padding-bottom:20px!important;
+  }
+  /* Coulisses : environ 1 cm de moins et moins de vide entre les éléments. */
+  .intro-band{
+    min-height:clamp(660px,calc(88vh - 40px),850px)!important;
+  }
+  .intro-band .band-grid{
+    padding:clamp(58px,7.5vh,92px) 0!important;
+  }
+}
+
+/* Hero : une vraie signature graphique, comme une affiche de festival. */
+.hero::before{
+  content:"✳";position:absolute;z-index:1;
+  right:4.2vw;top:15%;font-size:clamp(74px,10vw,138px);
+  line-height:1;color:var(--acid);
+  transform:rotate(14deg);
+  text-shadow:5px 5px 0 rgba(0,0,0,.16);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;z-index:0;
+  left:-55px;bottom:13%;width:180px;height:180px;
+  border:2px solid rgba(234,255,0,.7);
+  border-radius:50%;
+  box-shadow:0 0 0 12px rgba(234,255,0,.08),0 0 0 25px rgba(234,255,0,.05);
+  pointer-events:none;
+}
+.hero-copy{position:relative}
+.hero-copy::after{
+  content:"NO BAD IDEAS";position:absolute;
+  right:5%;bottom:4px;
+  padding:7px 11px;background:var(--acid);color:var(--blue);
+  border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  font:9px var(--mono);letter-spacing:.1em;
+  transform:rotate(-5deg);
+}
+.hero h1 em{
+  text-decoration:underline;
+  text-decoration-color:var(--acid);
+  text-decoration-thickness:5px;
+  text-underline-offset:7px;
+}
+.hero-visual .halftone{opacity:.55!important}
+
+/* Coulisses : les espaces blancs deviennent un terrain graphique, sans masquer le texte. */
+.intro-band{
+  position:relative;isolation:isolate;
+  overflow:hidden;
+}
+.intro-band::before{
+  content:"✳";position:absolute;z-index:-1;
+  left:2.5vw;top:24%;font-size:clamp(76px,10vw,132px);
+  line-height:1;color:var(--blue);opacity:.14;
+  transform:rotate(-16deg);pointer-events:none;
+}
+.intro-band::after{
+  content:"EN MOUVEMENT";position:absolute;z-index:0;
+  right:4vw;top:20%;
+  writing-mode:vertical-rl;
+  padding:9px 6px;background:var(--acid);color:var(--blue);
+  border:1px solid var(--blue);
+  box-shadow:4px 4px 0 var(--blue);
+  font:9px var(--mono);letter-spacing:.13em;
+  transform:rotate(2deg);pointer-events:none;
+}
+.intro-band .band-grid{position:relative;z-index:1}
+.intro-band .band-grid h2{
+  position:relative;
+  text-shadow:2px 2px 0 rgba(23,57,232,.08);
+}
+.intro-band .band-grid h2::after{
+  content:"★";position:absolute;right:2%;bottom:-35px;
+  font-size:clamp(38px,5vw,62px);color:var(--blue);
+  transform:rotate(12deg);
+}
+.intro-band .band-text{position:relative}
+.intro-band .band-text::before{
+  content:"";position:absolute;left:-18px;top:0;bottom:0;
+  width:3px;background:var(--blue);opacity:.25;
+}
+.intro-band .small-note{
+  background:rgba(255,255,255,.35);
+  padding-top:9px!important;padding-bottom:9px!important;
+}
+.intro-band .ticker{
+  position:relative;z-index:2;
+  border-top:2px solid var(--blue);
+  border-bottom:2px solid var(--blue);
+  box-shadow:0 5px 0 rgba(23,57,232,.12);
+}
+
+/* Rappels graphiques dans toutes les sections : stickers, étoiles et petits repères. */
+.section-kicker{
+  position:relative;
+}
+.production .section-kicker::after,
+.toolbox .section-kicker::after,
+.contact .section-kicker::after{
+  content:"✳";display:inline-flex;align-items:center;justify-content:center;
+  width:27px;height:27px;flex:0 0 27px;
+  margin-left:12px;background:var(--acid);color:var(--blue);
+  border:1px solid var(--blue);border-radius:50%;
+  box-shadow:2px 2px 0 var(--blue);
+  font-size:16px;line-height:1;
+}
+.production .section-heading h2,
+.first-act .first-grid h2,
+.toolbox h2{
+  position:relative;
+}
+.production .section-heading h2::after{
+  content:"★";position:absolute;right:-42px;top:-25px;
+  color:var(--blue);font-size:30px;transform:rotate(14deg);
+}
+.experience{position:relative}
+.experience:nth-child(odd)::after{
+  content:"✳";position:absolute;right:56px;top:12px;
+  color:var(--blue);font-size:15px;opacity:.45;
+}
+.experience:hover::after{color:var(--blue);opacity:1}
+.first-act .first-grid>div:first-child::after{
+  content:"GOOD VIBES ONLY";display:inline-block;
+  margin-top:18px;padding:8px 11px;
+  background:var(--acid);color:var(--blue);
+  border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  font:9px var(--mono);letter-spacing:.1em;
+  transform:rotate(-2deg);
+}
+.toolbox .skills-grid>div{
+  position:relative;
+  border-top:2px solid var(--blue);
+  padding-top:14px!important;
+}
+.toolbox .skills-grid>div::before{
+  content:"✳";position:absolute;right:2px;top:8px;
+  color:var(--blue);font-size:17px;
+}
+.contact .contact-wrap{position:relative}
+.contact .contact-wrap::after{
+  content:"LET’S MAKE IT HAPPEN";position:absolute;
+  right:2%;top:-22px;padding:7px 10px;
+  background:var(--acid);color:var(--blue);
+  border:1px solid var(--blue);box-shadow:3px 3px 0 var(--blue);
+  font:9px var(--mono);letter-spacing:.08em;
+  transform:rotate(3deg);
+}
+@media(max-width:800px){
+  .hero::before{right:3vw;top:8%;font-size:62px}
+  .hero::after{width:100px;height:100px;left:-48px;bottom:8%}
+  .hero-copy::after{right:0;bottom:-9px;font-size:8px}
+  .intro-band::after{right:10px;top:13%;font-size:8px}
+  .intro-band .band-grid h2::after{bottom:-24px}
+  .production .section-heading h2::after{right:-22px;font-size:20px}
+  .experience:nth-child(odd)::after{right:30px;top:6px}
+  .first-act .first-grid>div:first-child::after{margin-top:10px}
+  .contact .contact-wrap::after{right:0;top:-15px;font-size:8px}
+}
+@media(max-width:600px){
+  .hero-copy::after{display:none}
+  .intro-band::after{right:7px;top:18%;font-size:7px}
+  .intro-band .band-grid h2::after{right:4%;font-size:34px}
+  .experience:nth-child(odd)::after{display:none}
+}
