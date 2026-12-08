@@ -78,7 +78,9 @@ function openProject(key) {
     video.controls = true;
     video.playsInline = true;
     video.preload = "metadata";
+    video.poster = "assets/interview-event.jpg";
     video.setAttribute("aria-label", `${project.title} — vidéo portrait`);
+    video.addEventListener("error", () => videoWrap.classList.add("media-unavailable"), { once: true });
     videoWrap.append(video);
     gallery.append(videoWrap);
   }
@@ -99,11 +101,17 @@ function openProject(key) {
     const img = document.createElement("img");
     img.src = `assets/media/${filename}`;
     img.alt = `${project.title} — visuel ${index + 1}`;
-    img.loading = "lazy";
+    img.loading = "eager";
     img.decoding = "async";
+    img.dataset.filename = filename;
     img.style.aspectRatio = "auto";
     img.onerror = () => {
-      img.remove();
+      const fallback = document.createElement("div");
+      fallback.className = "media-fallback";
+      fallback.textContent = `MÉDIA À VÉRIFIER : ${filename}`;
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", `Fichier média manquant : ${filename}`);
+      img.replaceWith(fallback);
       gallery.classList.add("has-missing-media");
     };
     photoGrid.append(img);
