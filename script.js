@@ -80,7 +80,15 @@ function openProject(key) {
     video.preload = "metadata";
     video.poster = "assets/interview-event.jpg";
     video.setAttribute("aria-label", `${project.title} — vidéo portrait`);
-    video.addEventListener("error", () => videoWrap.classList.add("media-unavailable"), { once: true });
+    video.addEventListener("error", () => {
+      if (!video.dataset.triedRoot) {
+        video.dataset.triedRoot = "true";
+        video.src = `assets/${project.videoFile}`;
+        video.load();
+      } else {
+        videoWrap.classList.add("media-unavailable");
+      }
+    });
     videoWrap.append(video);
     gallery.append(videoWrap);
   }
@@ -106,11 +114,16 @@ function openProject(key) {
     img.dataset.filename = filename;
     img.style.aspectRatio = "auto";
     img.onerror = () => {
+      if (!img.dataset.triedRoot) {
+        img.dataset.triedRoot = "true";
+        img.src = `assets/${filename}`;
+        return;
+      }
       const fallback = document.createElement("div");
       fallback.className = "media-fallback";
-      fallback.textContent = `MÉDIA À VÉRIFIER : ${filename}`;
+      fallback.textContent = `PHOTO NON CHARGÉE · ${filename}`;
       fallback.setAttribute("role", "img");
-      fallback.setAttribute("aria-label", `Fichier média manquant : ${filename}`);
+      fallback.setAttribute("aria-label", `Fichier média introuvable : ${filename}`);
       img.replaceWith(fallback);
       gallery.classList.add("has-missing-media");
     };
@@ -166,3 +179,16 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.12 });
   items.forEach((item) => { item.classList.add('reveal'); observer.observe(item); });
 }
+
+
+// Compatibilité des chemins médias : essaie assets/media/ si le fichier n'est pas à la racine de assets/.
+document.querySelectorAll("img").forEach((img) => {
+  if (img.closest(".modal-gallery")) return;
+  img.addEventListener("error", () => {
+    if (img.dataset.pathFallback) return;
+    img.dataset.pathFallback = "true";
+    const clean = img.getAttribute("src").replace(/^\.\//, "");
+    const filename = clean.split("/").pop();
+    img.src = clean.startsWith("assets/media/") ? `assets/${filename}` : `assets/media/${filename}`;
+  });
+});

@@ -37,3 +37,21 @@ La Conception utilise sa vidéo YouTube intégrée dans la fiche projet : aucun 
 4. Vérifier dans **Settings → Pages** que la publication utilise la branche `main` et `/ (root)`.
 
 Les médias ne sont pas inclus dans cette archive : ils restent dans ton repository GitHub. Si un nom de fichier ne correspond pas exactement, la fiche affiche désormais un emplacement de vérification explicite plutôt qu'une case vide.
+
+
+## Chemins des médias
+Le code accepte les photos dans `assets/` ou dans `assets/media/` : il essaie automatiquement l'autre emplacement si le premier ne répond pas. Pour éviter toute ambiguïté, garde idéalement tous les médias dans `assets/media/` avec les noms exacts ci-dessous. Les extensions et majuscules doivent correspondre.
+
+- `hero-video.mov`
+- `ardentes-video.mov`
+- `ardente-01.jpeg`
+- `ardentes-02.jpg`
+- `ardentes-03.jpg`
+- `ardentes-04.JPG`
+- `the-roof-logo.png`
+- `chant-eole-01.jpg`
+- `dansaert-01.jpg`
+- `premiere-action-01.jpg`
+- `premiere-action-02.jpg`
+
+Pour les vidéos, un fichier MP4 encodé en H.264 est le format le plus fiable sur les navigateurs. Si tu conserves les `.mov`, leur codec doit être compatible avec le navigateur.
