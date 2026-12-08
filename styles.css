@@ -1355,3 +1355,180 @@ body.modal-open{overflow:hidden!important}
   .intro-band::after{display:none!important}
   .intro-band .band-text{margin-top:12px!important}
 }
+
+
+/* RETOUR DES STICKERS V1 — formes découpées, ombres franches, énergie pop */
+.hero-visual{isolation:isolate!important;overflow:visible!important}
+.star-stamp{
+  position:absolute!important;display:block!important;
+  width:clamp(72px,9vw,120px)!important;aspect-ratio:1!important;
+  z-index:9!important;pointer-events:none;
+  clip-path:polygon(50% 0%,61% 34%,98% 20%,75% 51%,100% 78%,63% 70%,50% 100%,37% 70%,0 78%,25% 51%,2% 20%,39% 34%)!important;
+  background-color:var(--acid)!important;
+  background-image:radial-gradient(circle,var(--blue) 1.15px,transparent 1.45px)!important;
+  background-size:7px 7px!important;
+  filter:drop-shadow(5px 5px 0 rgba(0,0,0,.2))!important;
+}
+.star-stamp-hero{right:1%!important;top:-3%!important;transform:rotate(12deg)!important}
+.sticker{
+  position:absolute!important;right:0!important;top:44%!important;z-index:10!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:94px!important;min-height:88px!important;
+  padding:15px 13px!important;
+  background:var(--acid)!important;color:var(--blue)!important;
+  border:2px solid var(--ink)!important;
+  clip-path:polygon(7% 0,93% 5%,100% 92%,8% 100%,0 12%)!important;
+  box-shadow:5px 6px 0 var(--ink)!important;
+  font-size:20px!important;font-weight:700!important;line-height:.9!important;
+  text-align:center!important;transform:rotate(8deg)!important;
+}
+.dot-cloud{
+  position:absolute!important;left:-5%!important;top:24%!important;
+  width:150px!important;height:190px!important;z-index:0!important;opacity:.72!important;
+  background-image:radial-gradient(circle,var(--acid) 1.5px,transparent 1.8px)!important;
+  background-size:9px 9px!important;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 70%)!important;
+  pointer-events:none!important;
+}
+.hero-visual .photo{z-index:2!important}
+.hero-visual .vertical-note{z-index:11!important}
+.hero-visual .halftone{z-index:1!important}
+
+/* Coulisses : composition type moodboard plutôt qu'un grand aplat vide. */
+.intro-band{overflow:hidden!important}
+.intro-band .band-grid{
+  position:relative!important;
+  padding-top:clamp(44px,5.5vh,68px)!important;
+  padding-bottom:clamp(42px,5vh,62px)!important;
+}
+.intro-band .band-grid h2{
+  position:relative!important;z-index:2!important;
+  max-width:650px!important;
+  padding:24px 12px 18px 0!important;
+}
+.intro-band .band-grid h2::before{
+  content:"";position:absolute;z-index:-1;
+  left:-18px;top:6px;width:76%;height:88%;
+  background:rgba(255,254,247,.5);
+  border:2px solid var(--blue);
+  box-shadow:7px 7px 0 var(--blue);
+  transform:rotate(-2deg);
+}
+.intro-band .band-grid h2::after{
+  content:"✳";position:absolute;z-index:5;
+  right:0;bottom:-22px;
+  display:flex;align-items:center;justify-content:center;
+  width:72px;height:72px;border-radius:50%;
+  background:var(--acid);color:var(--blue);
+  border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--blue);
+  font-size:46px;transform:rotate(13deg);
+}
+.coulisses-sticker{
+  position:absolute!important;z-index:4!important;
+  left:clamp(250px,32vw,420px)!important;top:8px!important;
+  width:94px;height:94px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;text-align:center;
+  color:var(--blue);background:var(--acid);
+  border:2px solid var(--ink);
+  clip-path:polygon(50% 0%,61% 10%,75% 3%,82% 17%,97% 20%,92% 36%,100% 50%,91% 63%,97% 79%,80% 83%,75% 98%,60% 91%,50% 100%,39% 90%,23% 97%,17% 81%,2% 76%,9% 61%,0 50%,9% 37%,3% 21%,20% 17%,25% 2%,40% 10%);
+  filter:drop-shadow(4px 5px 0 rgba(0,0,0,.2));
+  transform:rotate(10deg);
+}
+.coulisses-sticker span{font:700 23px/1 var(--sans)}
+.coulisses-sticker b{font:700 8px/1.1 var(--mono);letter-spacing:.04em}
+.intro-band .band-text{
+  position:relative!important;z-index:2!important;
+  margin-top:12px!important;
+  padding:22px 22px 18px 27px!important;
+  background:#fffef7!important;
+  border:2px solid var(--blue)!important;
+  box-shadow:8px 8px 0 var(--blue)!important;
+  transform:rotate(.5deg)!important;
+}
+.intro-band .band-text::after{
+  content:"★";position:absolute;right:-20px;top:-22px;
+  display:flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--blue);color:var(--acid);
+  border:2px solid var(--paper);
+  font-size:25px;transform:rotate(14deg);
+}
+.intro-band .band-text .small-note{
+  display:block!important;
+  background:var(--blue)!important;color:white!important;
+  border-left:5px solid var(--acid)!important;
+  padding:12px 13px!important;
+}
+
+/* Réduire les grandes plages vides sur l'ensemble du site. */
+@media(min-width:801px){
+  .production.section-pad{padding-top:18px!important;padding-bottom:48px!important}
+  .production .section-heading{padding:34px 0 24px!important}
+  .first-act.section-pad{padding-top:26px!important;padding-bottom:66px!important}
+  .first-grid{padding-top:54px!important;gap:5vw!important}
+  .toolbox.section-pad{padding-top:30px!important;padding-bottom:66px!important}
+  .toolbox h2{margin-top:24px!important;margin-bottom:28px!important}
+  .contact.section-pad{padding-top:28px!important;padding-bottom:70px!important}
+}
+.section-pad{scroll-margin-top:70px}
+.section-kicker{margin-bottom:0!important}
+.production .experience{padding-top:14px!important;padding-bottom:14px!important}
+
+/* Des stickers secondaires ponctuent chaque grande section, sans gêner la lecture. */
+.production .section-heading{position:relative!important}
+.production .section-heading::before{
+  content:"EN MODE\\A TERRAIN";white-space:pre;
+  position:absolute;right:3%;top:5px;
+  display:flex;align-items:center;justify-content:center;
+  width:72px;height:72px;border-radius:50%;
+  background:var(--acid);color:var(--blue);
+  border:2px solid var(--blue);
+  box-shadow:4px 4px 0 var(--ink);
+  font:700 9px/1.2 var(--mono);text-align:center;
+  transform:rotate(10deg);
+}
+.first-act .section-lead{
+  position:relative;
+  padding-left:16px!important;
+  border-left:4px solid var(--acid);
+}
+.first-act .project-note b{
+  box-shadow:3px 3px 0 rgba(0,0,0,.25)!important;
+  transform:rotate(-1.5deg);
+}
+.toolbox .skills-grid>div{
+  padding:16px 14px 12px!important;
+  background:rgba(255,255,255,.55);
+  border:1px solid var(--blue)!important;
+  box-shadow:4px 4px 0 rgba(23,57,232,.16);
+}
+.toolbox .skills-grid>div:nth-child(even){transform:rotate(.6deg)}
+.toolbox .skills-grid>div:nth-child(odd){transform:rotate(-.5deg)}
+.contact .contact-card{
+  box-shadow:8px 8px 0 var(--acid)!important;
+  border:2px solid var(--blue)!important;
+}
+@media(max-width:800px){
+  .star-stamp-hero{width:72px!important;right:0!important;top:-12px!important}
+  .sticker{right:-2px!important;top:42%!important;min-width:72px!important;min-height:68px!important;font-size:16px!important;padding:10px!important}
+  .dot-cloud{width:100px!important;height:140px!important;left:-8%!important}
+  .intro-band .band-grid{padding-top:38px!important;padding-bottom:38px!important}
+  .intro-band .band-grid h2{padding:24px 8px 16px 0!important}
+  .intro-band .band-grid h2::before{left:-8px!important;width:86%!important}
+  .intro-band .band-grid h2::after{width:48px!important;height:48px!important;font-size:30px!important}
+  .coulisses-sticker{left:auto!important;right:8px!important;top:-6px!important;width:70px;height:70px}
+  .coulisses-sticker span{font-size:18px}
+  .coulisses-sticker b{font-size:6px}
+  .intro-band .band-text{padding:16px 16px 14px 20px!important}
+  .production .section-heading::before{width:54px;height:54px;right:2%;font-size:7px}
+}
+@media(max-width:600px){
+  .hero-visual .sticker{top:43%!important;right:-3px!important}
+  .coulisses-sticker{top:-4px!important;right:0!important}
+  .intro-band .band-grid h2::after{right:0!important;bottom:-18px!important}
+  .intro-band .band-text::after{width:36px;height:36px;font-size:18px;right:-10px;top:-16px}
+  .production .section-heading::before{display:none!important}
+  .toolbox .skills-grid>div{transform:none!important}
+}
