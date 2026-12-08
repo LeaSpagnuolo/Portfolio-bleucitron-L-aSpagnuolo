@@ -213,3 +213,47 @@
  .topbar nav a:nth-child(4){display:inline}
  .exp-number{min-width:45px;height:40px;font-size:13px}
 }
+
+/* V5 — derniers réglages validés avec les liens vidéo définitifs. */
+/* Hero : OHnAiziEpOs remplace le grand cadre vertical de gauche. */
+.photo-main.photo-video-hero{width:49%;height:70%;left:8%;top:10%;overflow:hidden;background:#111;z-index:2}
+.photo-main.photo-video-hero .hero-video-embed{display:block;width:100%;height:100%;border:0;background:#111}
+.photo-main.photo-video-hero .video-label{z-index:4}
+/* L'ancien petit emplacement vidéo est supprimé : les deux cadres photo restent en place. */
+.photo-small.photo-video{display:none}
+/* Ardentes : vidéo verticale à gauche, quatre photos 4:5 visibles ensemble à droite. */
+.modal-panel[data-project="ardentes"] .modal-gallery{display:grid;grid-template-columns:210px 320px;grid-template-rows:400px;justify-content:center;align-items:center;gap:14px;width:100%;height:400px;max-height:400px;overflow:hidden}
+.modal-panel[data-project="ardentes"] .project-video-vertical{grid-column:1;grid-row:1;width:210px;height:373px;max-width:210px;aspect-ratio:9/16;justify-self:center;align-self:center;overflow:hidden}
+.modal-panel[data-project="ardentes"] .project-video-vertical iframe{display:block;width:100%;height:100%;border:0}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-column:2;grid-row:1;width:320px;height:400px;display:grid;grid-template-columns:repeat(2,155px);grid-template-rows:repeat(2,195px);gap:10px;overflow:hidden;align-content:center;justify-content:center}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{display:block;width:155px;height:195px;min-width:0;min-height:0;aspect-ratio:4/5;object-fit:cover;overflow:hidden}
+@media(max-width:760px){
+ .photo-main.photo-video-hero{width:49%;height:70%;left:6%;top:12%}
+ .photo-small.photo-video{display:none}
+ .modal-panel[data-project="ardentes"] .modal-gallery{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:300px auto;width:100%;height:auto;max-height:none;overflow:visible;gap:14px}
+ .modal-panel[data-project="ardentes"] .project-video-vertical{grid-column:1;grid-row:1;width:169px;height:300px;max-width:169px;aspect-ratio:9/16}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-column:1;grid-row:2;width:100%;height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:10px;overflow:visible}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{width:100%;height:auto;aspect-ratio:4/5;min-height:0}
+}
+@media(max-width:480px){.photo-main.photo-video-hero{width:51%;height:67%;left:6%;top:12%}}
+/* Décor éditorial : motifs ponctuels et étoiles de tailles variées, sans quadrillage global. */
+.hero,.intro-band,.production,.first-act,.toolbox,.spotify-playlist,.contact{position:relative;isolation:isolate}
+.hero::before,.intro-band::before,.production::before,.first-act::before,.toolbox::before,.spotify-playlist::before,.contact::before{content:"";position:absolute;pointer-events:none;z-index:0}
+.hero::before{width:150px;height:130px;right:2%;top:8%;opacity:.18;background-image:radial-gradient(var(--acid) 1.5px,transparent 1.8px);background-size:12px 12px;transform:rotate(12deg)}
+.intro-band::before{width:130px;height:100px;left:2%;bottom:105px;opacity:.16;background-image:radial-gradient(var(--blue) 1.3px,transparent 1.6px);background-size:11px 11px}
+.production::before{width:150px;height:110px;right:3%;top:170px;opacity:.12;background-image:radial-gradient(var(--blue) 1.3px,transparent 1.6px);background-size:11px 11px}
+.first-act::before{width:120px;height:100px;left:1%;top:22%;opacity:.16;background-image:radial-gradient(var(--acid) 1.4px,transparent 1.7px);background-size:11px 11px}
+.toolbox::before{width:125px;height:100px;right:3%;top:70px;opacity:.18;background-image:radial-gradient(var(--blue) 1.4px,transparent 1.7px);background-size:11px 11px}
+.spotify-playlist::before{width:140px;height:100px;right:4%;top:80px;opacity:.18;background-image:radial-gradient(var(--blue) 1.3px,transparent 1.7px);background-size:11px 11px}
+.contact::before{width:130px;height:100px;right:4%;top:18%;opacity:.13;background-image:radial-gradient(var(--blue) 1.2px,transparent 1.6px);background-size:12px 12px}
+.hero::after,.intro-band::after,.production::after,.first-act::after,.toolbox::after,.spotify-playlist::after,.contact::after{content:"✦";position:absolute;pointer-events:none;z-index:0;font-family:Arial,sans-serif;font-weight:700;line-height:1}
+.hero::after{right:47%;bottom:12%;font-size:52px;color:var(--acid);opacity:.85;transform:rotate(12deg)}
+.intro-band::after{right:3%;top:32%;font-size:64px;color:var(--blue);opacity:.65;transform:rotate(-12deg)}
+.production::after{left:2%;bottom:12%;font-size:48px;color:var(--acid);opacity:.7}
+.first-act::after{right:4%;top:12%;font-size:68px;color:var(--acid);opacity:.7;transform:rotate(15deg)}
+.toolbox::after{left:3%;bottom:12%;font-size:58px;color:var(--blue);opacity:.55;transform:rotate(-10deg)}
+.spotify-playlist::after{left:3%;top:20%;font-size:54px;color:var(--blue);opacity:.5}
+.contact::after{left:5%;bottom:10%;font-size:58px;color:var(--blue);opacity:.42;transform:rotate(10deg)}
+.hero>*,.intro-band>*,.production>*,.first-act>*,.toolbox>*,.spotify-playlist>*,.contact>*{position:relative;z-index:1}
+.hero::before,.hero::after,.intro-band::before,.intro-band::after,.production::before,.production::after,.first-act::before,.first-act::after,.toolbox::before,.toolbox::after,.spotify-playlist::before,.spotify-playlist::after,.contact::before,.contact::after{z-index:0}
+.photo-main.photo-video-hero iframe{position:relative;z-index:1}

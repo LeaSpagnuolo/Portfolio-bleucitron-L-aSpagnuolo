@@ -69,3 +69,10 @@ Les vidéos Shorts sont intégrées directement depuis YouTube : aucun fichier `
 - Ajout d'un onglet Playlist avec le lecteur Spotify fourni.
 
 Les vidéos YouTube et la playlist Spotify nécessitent une connexion internet pour s'afficher.
+
+
+## Derniers réglages V5
+- Vidéo Hero : YouTube Short `OHnAiziEpOs`, dans le grand cadre de gauche.
+- Vidéo Les Ardentes : YouTube Short `sPxFTwQtieg`, dans la fiche projet.
+- Les quatre photos des Ardentes sont affichées ensemble en grille 2 × 2, au format 4:5, sans carrousel.
+- Les autres sections et contenus ont été conservés.
