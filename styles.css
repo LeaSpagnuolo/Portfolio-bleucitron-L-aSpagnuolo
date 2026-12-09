@@ -446,3 +446,50 @@ body.music-open{overflow:hidden}
 .music-drawer h2{font-size:clamp(31px,4.2vw,44px)!important;line-height:.92;margin:14px 0 18px!important}
 .music-drawer iframe{height:352px!important;min-height:352px!important}
 .music-close{position:absolute;top:12px;right:14px}
+
+/* V9 — photos du Hero toujours visibles, sans cadres noirs ni superposition. */
+.hero-visual{position:relative!important;min-height:570px!important;overflow:visible!important}
+.hero-visual .photo{position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.hero-visual .photo-main.photo-video-hero{left:2%!important;top:10%!important;width:43%!important;height:78%!important;z-index:3!important;transform:rotate(-2deg)!important}
+.hero-visual .photo-secondary{display:block!important;left:auto!important;right:5%!important;top:3%!important;bottom:auto!important;width:39%!important;height:44%!important;aspect-ratio:auto!important;z-index:2!important;transform:rotate(2deg)!important;padding:0!important}
+.hero-visual .photo-tertiary{display:block!important;left:auto!important;right:5%!important;top:auto!important;bottom:3%!important;width:39%!important;height:44%!important;aspect-ratio:auto!important;z-index:2!important;transform:rotate(-2deg)!important;padding:0!important}
+.hero-visual .photo-secondary img,.hero-visual .photo-tertiary img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:grayscale(1)!important;transition:filter .35s ease!important}
+.hero-visual .photo-secondary:hover img,.hero-visual .photo-tertiary:hover img{filter:grayscale(0)!important}
+.hero-visual .photo-video-hero iframe{display:block!important;width:100%!important;height:100%!important;border:0!important;outline:0!important}
+@media(max-width:760px){.hero-visual{height:500px!important;min-height:480px!important}.hero-visual .photo-main.photo-video-hero{left:1%!important;top:10%!important;width:46%!important;height:76%!important}.hero-visual .photo-secondary,.hero-visual .photo-tertiary{right:1%!important;width:40%!important;height:43%!important}.hero-visual .photo-secondary{top:2%!important}.hero-visual .photo-tertiary{bottom:2%!important}}
+
+/* Tiroir musical : une petite fiche coulissante, pas une page entière. */
+.music-drawer{top:50%!important;right:0!important;bottom:auto!important;height:auto!important;max-height:82vh!important;width:min(330px,88vw)!important;padding:38px 15px 15px!important;overflow-y:auto!important;transform:translate(105%,-50%)!important;border:1.5px solid var(--blue)!important;border-right:0!important;border-radius:16px 0 0 16px!important;box-shadow:-8px 8px 0 rgba(21,56,232,.16)!important}
+.music-drawer.is-open{transform:translate(0,-50%)!important}
+.music-drawer .eyebrow{font-size:9px!important;margin:0 0 9px!important}
+.music-drawer h2{font-size:clamp(28px,3vw,36px)!important;line-height:.95!important;margin:8px 0 12px!important;letter-spacing:-.06em!important}
+.music-drawer iframe{display:block!important;width:100%!important;height:152px!important;min-height:152px!important;border-radius:10px!important}
+.music-tab{z-index:1002!important}
+.music-close{z-index:3!important}
+
+/* Retirer les étoiles à quatre pointes arrondies autour du titre des coulisses. */
+.coulisses-spark-two,.band-title-wrap::before{display:none!important}
+.coulisses-spark-one{font-family:Georgia,serif!important;content:"★"!important;right:1%!important;top:-12%!important;font-size:clamp(58px,7vw,94px)!important;line-height:1!important}
+.band-text::after{content:"★"!important;font-family:Georgia,serif!important;font-size:34px!important;right:-18px!important;top:8%!important;-webkit-text-stroke:0!important}
+
+/* Les Ardentes : grille recentrée dans la fiche, quelle que soit sa largeur. */
+.modal-panel[data-project="ardentes"] .modal-gallery{justify-content:center!important;align-items:center!important;margin-inline:auto!important}
+.modal-panel[data-project="ardentes"] .project-video-vertical{justify-self:center!important;align-self:center!important}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid{justify-self:center!important;align-self:center!important}
+
+/* FINITIONS CIBLEES — portfolio Bleu Citron */
+.bleu-citron-underline{position:relative;display:inline-block;white-space:nowrap;z-index:0;font-weight:700}
+.bleu-citron-underline::after{content:"";position:absolute;left:-2%;right:-3%;height:7px;bottom:-2px;background:var(--acid);z-index:-1;transform:rotate(-1.7deg);border-radius:55% 35% 45% 30%;clip-path:polygon(0 28%,18% 0,42% 25%,66% 8%,100% 20%,98% 76%,72% 61%,46% 88%,22% 66%,1% 100%)}
+.intro{max-width:470px;line-height:1.48}
+/* Playlist compacte, inspirée de la référence fournie */
+.music-drawer{top:50%!important;right:0!important;bottom:auto!important;left:auto!important;width:min(385px,calc(100vw - 52px))!important;height:auto!important;max-height:min(590px,86vh)!important;padding:25px 20px 17px!important;overflow-y:auto!important;background:#170f12!important;color:#f8f2ed!important;border:1px solid #39252a!important;border-radius:15px 0 0 15px!important;box-shadow:-10px 12px 30px rgba(0,0,0,.24)!important;transform:translate(105%,-50%)!important;transition:transform .32s cubic-bezier(.2,.8,.2,1)!important}
+.music-drawer.is-open{transform:translate(0,-50%)!important}
+.music-drawer .eyebrow{display:block!important;background:none!important;color:#c7aeb2!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 38px 10px 0!important;transform:none!important;font:500 9px/1.3 var(--mono)!important;letter-spacing:.16em!important}
+.music-drawer h2{color:#fff!important;font-size:clamp(28px,4vw,36px)!important;line-height:.95!important;letter-spacing:-.06em!important;margin:0 0 17px!important;overflow-wrap:normal!important}
+.music-drawer h2 em{color:#fff!important;font-style:normal!important}
+.music-drawer iframe{display:block!important;width:100%!important;height:352px!important;min-height:352px!important;border:0!important;border-radius:12px!important;background:#222!important}
+.music-close{position:absolute!important;top:15px!important;right:15px!important;width:33px!important;height:33px!important;border:1px solid #66565a!important;border-radius:50%!important;background:transparent!important;color:#fff!important;font-size:23px!important;line-height:1!important;cursor:pointer!important}
+.music-tab{position:fixed!important;z-index:1002!important;right:0!important;left:auto!important;top:42%!important;bottom:auto!important;writing-mode:vertical-rl!important;transform:none!important;border:1px solid #3c171b!important;border-right:0!important;border-radius:10px 0 0 10px!important;padding:16px 10px!important;background:#6b1017!important;color:#fff!important;box-shadow:-3px 4px 0 rgba(12,20,50,.2)!important;font:700 10px/1.2 var(--mono)!important;letter-spacing:.14em!important}
+.music-tab span{font-size:17px!important;margin:8px 0 0!important}
+body.music-open .music-tab{right:min(385px,calc(100vw - 52px))!important}
+@media(max-width:600px){.music-drawer{width:min(365px,calc(100vw - 48px))!important;padding:23px 15px 14px!important;max-height:82vh!important}.music-drawer iframe{height:352px!important;min-height:352px!important}.music-tab{top:auto!important;bottom:24%!important;padding:13px 8px!important;font-size:9px!important}body.music-open .music-tab{right:min(365px,calc(100vw - 48px))!important}}

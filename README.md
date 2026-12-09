@@ -1,6 +1,4 @@
-# BLEU CITRON — V8
-
-Version de finitions basée sur la V7.
+# BLEU CITRON — VERSION FINALE V10
 
 ## Fichiers
 - `index.html`
@@ -9,14 +7,11 @@ Version de finitions basée sur la V7.
 - `assets/` (visuels inclus dans cette archive)
 
 ## Déploiement GitHub Pages
-Remplacer les trois fichiers principaux et fusionner le dossier `assets` avec celui déjà présent dans le dépôt. Ne pas supprimer les médias ajoutés directement sur GitHub.
+Décompresser l'archive, remplacer `index.html`, `styles.css` et `script.js` dans le dépôt, puis fusionner le dossier `assets` avec celui déjà présent. Ne pas supprimer les médias ajoutés directement sur GitHub.
 
-## Ajustements V8
-- Contact / « Dernier rappel » : section plus ample et étoile du bloc contact retirée.
-- Mes essentiels : étoile cinq branches vert citron discrète et détails graphiques supplémentaires.
-- Coulisses : « Pas juste spectatrice » agrandi et éléments graphiques enrichis.
-- Hero : sticker « Sur le terrain » retiré ; « Toujours côté coulisses » devient un sticker papier plus grand à côté des photos.
-- Fiches Les Ardentes et La Conception : dimensions adaptatives pour fenêtres d'ordinateur non maximisées, tablette et mobile ; vidéo La Conception conservée en 16:9.
-- Playlist : tiroir latéral compact avec lecteur Spotify intégré.
+## Modifications V10
+- Hero : introduction personnalisée pour Bleu Citron, avec « Bleu Citron » souligné à la main.
+- Playlist : onglet latéral rouge sombre et panneau compact sombre, ouvert sur le côté, avec le lecteur Spotify et le titre « DÉCOUVRE-MOI EN MUSIQUE ».
+- Les photos du Hero, les médias et les autres sections de la V9 sont conservés.
 
-Les médias de projets qui sont ajoutés par l'utilisatrice dans `assets/media/` sont conservés côté GitHub lors du déploiement.
+Les médias de projets ajoutés directement par l'utilisatrice dans `assets/media/` doivent être conservés lors du déploiement.
