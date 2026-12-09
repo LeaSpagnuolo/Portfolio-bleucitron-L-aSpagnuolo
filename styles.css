@@ -785,3 +785,30 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
  .band-title-wrap{padding-bottom:48px!important}
  .band-title-wrap::after{bottom:-42px!important}
 }
+
+/* V17 — corrections ciblées à partir de la capture Safari. */
+/* Hero : les deux images sont au premier plan, sans élément décoratif devant elles. */
+.hero-visual{isolation:isolate!important;overflow:visible!important}
+.hero-visual .photo-secondary,.hero-visual .photo-tertiary{display:block!important;visibility:visible!important;opacity:1!important;z-index:8!important;pointer-events:auto!important}
+.hero-visual .photo-secondary img,.hero-visual .photo-tertiary img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;visibility:visible!important;opacity:1!important}
+.hero-visual .photo-video-hero{z-index:6!important}
+.hero-visual .vertical-note{text-decoration:none!important;text-decoration-line:none!important;border:0!important;box-shadow:none!important}
+.hero-visual .vertical-note::before,.hero-visual .vertical-note::after{content:none!important;display:none!important}
+/* Playlist : la partie arrondie se trouve du côté du bord extérieur de l'écran. */
+.music-tab{border-radius:0 24px 24px 0!important;border-right:1.5px solid #1538e8!important;border-left:0!important;right:0!important;left:auto!important}
+/* Première partie : galerie plus grande, collage incliné, avec un chevauchement maîtrisé. */
+.first-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:3.2vw!important;align-items:center!important}
+.terrain-gallery{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;min-height:540px!important;padding:24px 14px 36px!important;overflow:visible!important}
+.terrain-photo,.terrain-photo-one,.terrain-photo-two{position:relative!important;display:block!important;width:min(53%,300px)!important;max-width:300px!important;height:auto!important;aspect-ratio:9/16!important;flex:0 1 300px!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#f7f1df!important;border:5px solid #f7f1df!important;box-shadow:7px 9px 0 rgba(5,12,50,.35)!important}
+.terrain-photo-one{z-index:2!important;transform:rotate(-8deg) translateX(14px)!important}
+.terrain-photo-two{z-index:3!important;transform:rotate(7deg) translate(-10px,24px)!important}
+.terrain-photo img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:9/16!important;object-fit:cover!important}
+.terrain-photo figcaption{position:absolute!important;left:0!important;bottom:0!important;background:#f1e45c!important;color:#1538e8!important;padding:7px 9px!important;font:700 9px var(--mono)!important}
+.terrain-caption{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%) rotate(-2deg)!important;margin:0!important;padding:0!important;background:transparent!important;color:var(--acid)!important;border:0!important;box-shadow:none!important;font:700 11px var(--mono)!important;letter-spacing:.08em!important;white-space:nowrap!important;z-index:4!important}
+.terrain-gallery-sticker{display:none!important}
+@media(max-width:760px){
+ .first-grid{grid-template-columns:1fr!important;gap:18px!important}
+ .terrain-gallery{min-height:440px!important;padding:18px 4px 34px!important}
+ .terrain-photo,.terrain-photo-one,.terrain-photo-two{width:53%!important;flex-basis:53%!important;max-width:240px!important}
+ .terrain-caption{font-size:9px!important;bottom:4px!important}
+}

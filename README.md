@@ -1,19 +1,16 @@
-# Portfolio Bleu Citron — V16
+# Portfolio Bleu Citron — V17
 
 ## Déploiement GitHub Pages
+Remplacer `index.html`, `styles.css` et `script.js` à la racine du dépôt. Fusionner le dossier `assets` avec le dossier existant sans supprimer les médias déjà présents.
 
-Remplacer `index.html`, `styles.css` et `script.js` à la racine du dépôt. Fusionner le dossier `assets` avec celui déjà présent sans supprimer les médias existants.
-
-## Photos du Hero
-
-Les deux photos sont incluses et référencées exactement comme suit :
+## Photos Hero
+Le code référence les deux photos suivantes :
 - `assets/interview-event.jpeg`
 - `assets/lea-festival.jpeg`
+Le script essaie aussi `assets/media/` en secours. Les fichiers inclus dans cette archive sont les versions disponibles dans les sources du projet (petites images de prévisualisation).
 
-## Médias existants à conserver
+## Vidéos
+Les vidéos YouTube démarrent en lecture muette lorsque le navigateur autorise l'autoplay. Il faut activer le son avec les commandes du lecteur : les navigateurs bloquent l'autoplay sonore.
 
-Les photos de la galerie Les Ardentes, de Première partie, de Chant d’Éole et de Dansaert Athletics ne sont pas remplacées. Le code continue de chercher les médias dans `assets/media/` et `assets/`. Pour Chant d’Éole, plusieurs variantes courantes du nom `chant-eole-01` sont testées.
-
-## Vidéos et son
-
-Les Shorts démarrent automatiquement en muet, car les navigateurs bloquent la lecture automatique avec son. Les commandes YouTube sont maintenant activées afin de pouvoir activer le son directement dans le lecteur.
+## Médias des projets
+Les médias déjà présents dans le dépôt GitHub doivent être conservés lors de la fusion du dossier `assets`.

@@ -98,7 +98,7 @@ function openProject(key) {
     const videoWrap = document.createElement("div");
     videoWrap.className = "project-video project-video-vertical";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(project.videoShort)}&playsinline=1&rel=0&enablejsapi=1&controls=1`;
+    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(project.videoShort)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(project.videoShort)}&playsinline=1&rel=0&enablejsapi=1&controls=1`;
     iframe.title = `${project.title} — vidéo verticale`;
     iframe.className = "project-video-vertical-frame";
     iframe.loading = "eager";
@@ -240,7 +240,7 @@ document.addEventListener('keydown', (event) => { if (event.key === 'Escape') se
     if (!frame || frame.dataset.autoplayConfigured) return;
     frame.dataset.autoplayConfigured = "true";
     const id = frame.classList.contains("project-video-vertical-frame") ? "sPxFTwQtieg" : "OHnAiziEpOs";
-    frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&enablejsapi=1`;
+    frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&enablejsapi=1`;
     frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; web-share");
     frame.style.pointerEvents = "auto";
   };
@@ -249,4 +249,22 @@ document.addEventListener('keydown', (event) => { if (event.key === 'Escape') se
     document.querySelectorAll("iframe.hero-video-embed, iframe.project-video-vertical-frame").forEach(applyAutoplay);
   });
   observer.observe(document.body, { childList: true, subtree: true });
+})();
+
+
+// Hero : essaie les deux emplacements possibles des photos dans GitHub Pages.
+(function recoverHeroPhotos(){
+  document.querySelectorAll('.hero-visual .photo-secondary img, .hero-visual .photo-tertiary img').forEach((img)=>{
+    const file = (img.getAttribute('src') || '').split('/').pop();
+    const candidates = [`/assets/${file}`, `/assets/media/${file}`, `assets/${file}`, `assets/media/${file}`];
+    let index = 0;
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+    img.decoding = 'async';
+    img.onerror = () => {
+      index += 1;
+      if (index < candidates.length) img.src = candidates[index];
+    };
+    img.src = candidates[0];
+  });
 })();
