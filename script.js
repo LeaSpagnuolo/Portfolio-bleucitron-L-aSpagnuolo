@@ -28,7 +28,7 @@ const projects = {
     role: "ÉQUIPE ÉVÉNEMENTIELLE · QUÉVY · 2025 — EN COURS",
     description: "Plus d’un an d’expérience au contact du public dans un domaine viticole belge. Accueil, service et attention portée à l’expérience visiteurs lors d’événements et de moments de réception.",
     tags: ["Accueil", "Hospitality", "Expérience public", "Événementiel"],
-    images: ["chant-eole-01..jpeg", "chant-eole-01.jpeg"]
+    images: ["chant-eole-01.jpeg"]
   },
   dansaert: {
     title: "DANSAERT ATHLETICS",
@@ -98,7 +98,7 @@ function openProject(key) {
     const videoWrap = document.createElement("div");
     videoWrap.className = "project-video project-video-vertical";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(project.videoShort)}&playsinline=1&rel=0&enablejsapi=1&controls=0`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(project.videoShort)}&playsinline=1&rel=0&enablejsapi=1&controls=1`;
     iframe.title = `${project.title} — vidéo verticale`;
     iframe.className = "project-video-vertical-frame";
     iframe.loading = "eager";
@@ -143,15 +143,13 @@ function openProject(key) {
       const fallback = document.createElement("div");
       fallback.className = "media-fallback";
       if (key === "chanteole") {
-        fallback.classList.add("chanteole-editorial-fallback");
-        fallback.innerHTML = '<span>DOMAINE VITICOLE · QUÉVY</span><strong>CHANT<br>D’ÉOLE</strong><small>ACCUEIL · HOSPITALITY · ÉVÉNEMENTIEL</small>';
-        fallback.setAttribute("role", "img");
-        fallback.setAttribute("aria-label", "Visuel éditorial de remplacement pour Chant d’Éole");
-      } else {
-        fallback.textContent = `VISUEL À AJOUTER · ${filename}`;
-        fallback.setAttribute("role", "img");
-        fallback.setAttribute("aria-label", `Fichier média manquant : ${filename}`);
+        // Pas de carte graphique de remplacement : conserver uniquement la vraie photo si elle existe.
+        img.remove();
+        return;
       }
+      fallback.textContent = `VISUEL À AJOUTER · ${filename}`;
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", `Fichier média manquant : ${filename}`);
       img.replaceWith(fallback);
       gallery.classList.add("has-missing-media");
     };
