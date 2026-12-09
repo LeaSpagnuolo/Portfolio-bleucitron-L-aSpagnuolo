@@ -309,3 +309,66 @@ body.music-open{overflow:hidden}
 .photo img,.terrain-photo img,.modal-gallery img{filter:grayscale(1)}
 .photo:hover img,.terrain-photo:hover img,.modal-gallery img:hover{filter:grayscale(0)}
 @media(max-width:760px){.photo-secondary,.photo-tertiary{height:auto;aspect-ratio:4/5}}
+
+/* V7 — finitions demandées : onglet PLAYLIST, cadres nets et responsive renforcé */
+.music-tab{right:0;left:auto;top:42%;bottom:auto;writing-mode:vertical-rl;transform:none;border:1.5px solid var(--ink);border-right:0;border-radius:10px 0 0 10px;padding:17px 11px;background:var(--acid);color:var(--blue);font:700 12px/1.1 'DM Mono',monospace;letter-spacing:.13em;box-shadow:-3px 4px 0 rgba(12,20,50,.22)}
+.music-tab span{font-size:19px;margin:9px 0 0}
+.music-drawer{right:0;left:auto;width:min(460px,92vw);padding:56px 28px 30px;background:var(--paper);border-left:3px solid var(--blue);box-shadow:-16px 0 0 rgba(21,56,232,.12)}
+.music-drawer .eyebrow{display:inline-block;background:var(--acid);color:var(--blue);padding:8px 10px;border:1px solid var(--ink);transform:rotate(-2deg)}
+.music-drawer h2{font-size:clamp(38px,6vw,58px);overflow-wrap:anywhere}
+.music-drawer iframe{width:100%;min-height:352px}
+/* Le texte reste dans son cadre et gagne en lisibilité. */
+.band-text{max-width:560px;padding:30px 30px 32px}
+.band-text .small-note{font-size:clamp(11px,1.05vw,14px)!important;line-height:1.55;padding:17px 19px;margin-top:22px;letter-spacing:0}
+/* Photos sans encadrement noir ni ombres en relief. */
+.modal-gallery img,.terrain-photo,.terrain-photo img,.hero-visual .photo,.hero-visual .photo img{border:0!important;box-shadow:none!important}
+.modal-gallery img{padding:0!important;outline:0!important}
+.terrain-photo{padding:0!important;background:transparent!important}
+.terrain-photo figcaption{background:var(--acid);color:var(--blue);padding:6px 9px;border:0;box-shadow:none}
+/* Les étiquettes de compétences dans les fiches prennent une vraie place visuelle. */
+.modal-tags{gap:12px 14px;max-width:100%;}
+.modal-tags span{font-size:clamp(12px,1.15vw,15px)!important;padding:13px 17px!important;line-height:1.15;box-shadow:none!important;border-width:1.5px;letter-spacing:.015em}
+/* Les cartes d'expérience s'adaptent aux formats tablette sans écraser les textes. */
+.experience{grid-template-columns:74px minmax(0,1fr) minmax(100px,.28fr) 28px;gap:18px}
+.exp-number{min-width:56px;height:48px;font-size:15px}
+.exp-main>p:last-child{max-width:68ch;line-height:1.5}
+@media(max-width:900px){
+ .topbar{padding:0 3vw}.topbar nav{gap:12px}.topbar nav a{font-size:9px}
+ .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(330px,1.05fr);gap:2vw}
+ .hero-visual{height:540px;min-height:500px}
+ .experience{grid-template-columns:62px minmax(0,1fr) 92px 20px;gap:12px}
+ .exp-number{min-width:50px;height:44px}
+ .band-grid{grid-template-columns:minmax(0,1fr) minmax(290px,.85fr);gap:5vw}
+ .band-text{max-width:none}
+}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 4vw;gap:10px}
+ .topbar nav{order:3;width:100%;justify-content:space-between;overflow:visible;flex-wrap:wrap}
+ .top-note{font-size:8px}
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-copy{padding:38px 0 22px}
+ .hero-visual{justify-self:center;width:min(100%,560px);height:500px;min-height:470px}
+ .band-grid{grid-template-columns:1fr;gap:35px;padding:48px 0 75px}
+ .band-text{width:100%;max-width:none;transform:none}
+ .band-text .small-note{font-size:12px!important}
+ .experience{grid-template-columns:54px minmax(0,1fr) 20px;gap:12px;padding:18px 0}
+ .exp-meta{grid-column:2;grid-row:2;text-align:left;font-size:9px}
+ .exp-mark{grid-column:3;grid-row:1}
+ .exp-number{grid-column:1;grid-row:1;min-width:46px;height:42px;font-size:13px}
+ .exp-main{grid-column:2;grid-row:1}
+ .modal-tags span{font-size:12px!important;padding:11px 13px!important}
+ .music-tab{top:auto;bottom:24px;padding:14px 9px;font-size:10px}
+}
+@media(max-width:480px){
+ .hero-visual{height:430px;min-height:410px}
+ .hero-visual .photo{border:0!important;box-shadow:none!important}
+ .band-text{padding:22px 18px 24px}
+ .band-text .small-note{font-size:11px!important;padding:14px 15px}
+ .experience{grid-template-columns:44px minmax(0,1fr) 16px;gap:9px}
+ .exp-number{min-width:40px;height:38px;font-size:12px}
+ .exp-main h3{font-size:clamp(22px,7vw,29px)}
+ .exp-main>p:last-child{font-size:12px;line-height:1.45}
+ .exp-meta{font-size:8px}
+ .music-drawer{padding:52px 18px 24px}
+ .music-drawer iframe{height:352px}
+}
