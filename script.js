@@ -28,7 +28,7 @@ const projects = {
     role: "ÉQUIPE ÉVÉNEMENTIELLE · QUÉVY · 2025 — EN COURS",
     description: "Plus d’un an d’expérience au contact du public dans un domaine viticole belge. Accueil, service et attention portée à l’expérience visiteurs lors d’événements et de moments de réception.",
     tags: ["Accueil", "Hospitality", "Expérience public", "Événementiel"],
-    images: ["chant-eole-01.jpg"]
+    images: ["chant-eole-01..jpeg", "chant-eole-01.jpeg"]
   },
   dansaert: {
     title: "DANSAERT ATHLETICS",
@@ -54,6 +54,7 @@ let previousFocus = null;
 // Essaie plusieurs emplacements et variantes d'extension/casse pour les médias ajoutés sur GitHub.
 function mediaCandidates(filename) {
   const aliases = {
+    "chant-eole-01..jpeg": ["chant-eole-01.jpeg", "chant-eole-01.jpg", "chant-eole-01..jpg"],
     "ardente-01.jpeg": ["ardentes-01.jpeg", "ardentes-01.jpg", "ardente-01.jpg", "ardentes-1.jpeg", "ardente-1.jpeg"],
     "ardentes-02.jpg": ["ardente-02.jpg", "ardentes-02.jpeg"],
     "ardentes-03.jpg": ["ardente-03.jpg", "ardentes-03.jpeg"],
@@ -97,12 +98,13 @@ function openProject(key) {
     const videoWrap = document.createElement("div");
     videoWrap.className = "project-video project-video-vertical";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?playsinline=1&rel=0&enablejsapi=1&mute=1`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(project.videoShort)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(project.videoShort)}&playsinline=1&rel=0&enablejsapi=1&controls=0`;
     iframe.title = `${project.title} — vidéo verticale`;
     iframe.className = "project-video-vertical-frame";
-    iframe.loading = "lazy";
+    iframe.loading = "eager";
+    iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; web-share");
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     videoWrap.append(iframe);
     gallery.append(videoWrap);
@@ -128,6 +130,7 @@ function openProject(key) {
     img.alt = `${project.title} — visuel ${index + 1}`;
     img.loading = "eager";
     img.decoding = "async";
+    img.fetchPriority = "high";
     img.dataset.filename = filename;
     img.style.aspectRatio = "auto";
     img.onerror = () => {
@@ -139,9 +142,16 @@ function openProject(key) {
       }
       const fallback = document.createElement("div");
       fallback.className = "media-fallback";
-      fallback.textContent = `PHOTO NON CHARGÉE · ${filename}`;
-      fallback.setAttribute("role", "img");
-      fallback.setAttribute("aria-label", `Fichier média introuvable : ${filename}`);
+      if (key === "chanteole") {
+        fallback.classList.add("chanteole-editorial-fallback");
+        fallback.innerHTML = '<span>DOMAINE VITICOLE · QUÉVY</span><strong>CHANT<br>D’ÉOLE</strong><small>ACCUEIL · HOSPITALITY · ÉVÉNEMENTIEL</small>';
+        fallback.setAttribute("role", "img");
+        fallback.setAttribute("aria-label", "Visuel éditorial de remplacement pour Chant d’Éole");
+      } else {
+        fallback.textContent = `VISUEL À AJOUTER · ${filename}`;
+        fallback.setAttribute("role", "img");
+        fallback.setAttribute("aria-label", `Fichier média manquant : ${filename}`);
+      }
       img.replaceWith(fallback);
       gallery.classList.add("has-missing-media");
     };
@@ -230,69 +240,19 @@ musicTab?.addEventListener('click', () => setMusicDrawer(!musicDrawer.classList.
 musicClose?.addEventListener('click', () => setMusicDrawer(false));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMusicDrawer(false); });
 
-// Les vidéos YouTube démarrent avec le son uniquement pendant le survol/focus du cadre.
-// Elles sont mises en pause et coupées dès que le cadre quitte le viewport ou perd le survol.
-(function setupHoverVideoSound() {
-  const heroFrame = document.querySelector('.hero-video-embed');
-  if (!heroFrame) return;
-  let apiReady = false;
-  const players = new Map();
-  const active = new Set();
-  const frameToPlayer = new WeakMap();
-  function loadApi() {
-    if (window.YT?.Player) { apiReady = true; initPlayers(); return; }
-    if (document.querySelector('script[data-youtube-iframe-api]')) return;
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    tag.dataset.youtubeIframeApi = 'true';
-    document.head.append(tag);
-    const previous = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { previous?.(); apiReady = true; initPlayers(); };
-  }
-  function attachFrame(frame) {
-    if (!frame || frame.dataset.soundReady) return;
-    frame.dataset.soundReady = 'true';
-    const start = () => {
-      const player = frameToPlayer.get(frame);
-      if (!player) return;
-      active.add(frame);
-      try { player.unMute(); player.setVolume(75); player.playVideo(); } catch (_) {}
-    };
-    const stop = () => {
-      const player = frameToPlayer.get(frame);
-      active.delete(frame);
-      if (!player) return;
-      try { player.mute(); player.pauseVideo(); } catch (_) {}
-    };
-    const host = frame.closest('.photo-video-hero, .project-video-vertical') || frame.parentElement;
-    host.addEventListener('pointerenter', start);
-    host.addEventListener('pointerleave', stop);
-    host.addEventListener('focusin', start);
-    host.addEventListener('focusout', stop);
-    frame._stopHoverSound = stop;
-    const visibility = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (!entry.isIntersecting) stop(); });
-    }, { threshold: 0.12 });
-    visibility.observe(host);
-  }
-  function initPlayers() {
-    if (!apiReady) return;
-    document.querySelectorAll('iframe.hero-video-embed, iframe.project-video-vertical-frame').forEach(frame => {
-      if (frameToPlayer.has(frame)) return;
-      if (!frame.id) frame.id = `yt-hover-${Math.random().toString(36).slice(2)}`;
-      try {
-        const player = new YT.Player(frame.id, { events: { onReady: event => { frameToPlayer.set(frame, event.target); event.target.mute(); attachFrame(frame); } } });
-      } catch (_) {}
-    });
-  }
-  // Hero is present at initial load; project iframe is registered when its modal opens.
-  loadApi();
+// Les vidéos démarrent automatiquement en lecture muette (règle navigateur).
+// Aucun clic ni survol n'est nécessaire pour lancer les vidéos.
+(function ensureMutedAutoplay() {
+  const applyAutoplay = (frame) => {
+    if (!frame || frame.dataset.autoplayConfigured) return;
+    frame.dataset.autoplayConfigured = "true";
+    const id = frame.classList.contains("project-video-vertical-frame") ? "sPxFTwQtieg" : "OHnAiziEpOs";
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=0&rel=0&enablejsapi=1`;
+    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+  };
+  document.querySelectorAll("iframe.hero-video-embed, iframe.project-video-vertical-frame").forEach(applyAutoplay);
   const observer = new MutationObserver(() => {
-    if (apiReady) initPlayers();
-    const modal = document.querySelector('.project-modal');
-    if (modal && !modal.classList.contains('is-open')) {
-      document.querySelectorAll('iframe.project-video-vertical-frame').forEach(frame => frame._stopHoverSound?.());
-    }
+    document.querySelectorAll("iframe.hero-video-embed, iframe.project-video-vertical-frame").forEach(applyAutoplay);
   });
-  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  observer.observe(document.body, { childList: true, subtree: true });
 })();

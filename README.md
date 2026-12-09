@@ -1,17 +1,12 @@
-# BLEU CITRON — VERSION FINALE V10
+# Portfolio Bleu Citron — V13
 
-## Fichiers
-- `index.html`
-- `styles.css`
-- `script.js`
-- `assets/` (visuels inclus dans cette archive)
+Version basée sur la V12, avec corrections ciblées et direction artistique affinée selon le moodboard : bleu électrique, citron doux, étoiles nettes à cinq branches, trames imprimées et collages irréguliers.
 
-## Déploiement GitHub Pages
-Décompresser l'archive, remplacer `index.html`, `styles.css` et `script.js` dans le dépôt, puis fusionner le dossier `assets` avec celui déjà présent. Ne pas supprimer les médias ajoutés directement sur GitHub.
+## Médias
+- Les deux photos du Hero utilisent `assets/interview-event.jpg` et `assets/lea-festival.jpg` (chemins corrigés).
+- Les médias déjà présents dans ton dépôt GitHub restent dans `assets/media/` et ne doivent pas être supprimés.
+- Chant d’Éole est référencé sous `assets/media/chant-eole-01.jpeg` avec variantes de secours dans le script.
+- Les quatre photos des Ardentes, le logo The Roof, Dansaert et les autres médias gardent leurs noms existants.
 
-## Modifications V10
-- Hero : introduction personnalisée pour Bleu Citron, avec « Bleu Citron » souligné à la main.
-- Playlist : onglet latéral rouge sombre et panneau compact sombre, ouvert sur le côté, avec le lecteur Spotify et le titre « DÉCOUVRE-MOI EN MUSIQUE ».
-- Les photos du Hero, les médias et les autres sections de la V9 sont conservés.
-
-Les médias de projets ajoutés directement par l'utilisatrice dans `assets/media/` doivent être conservés lors du déploiement.
+## Déploiement
+Remplacer `index.html`, `styles.css`, `script.js`, puis fusionner le dossier `assets` avec celui déjà présent sur GitHub. Ne pas supprimer les fichiers médias existants.

@@ -1,5 +1,1 @@
-BLEU CITRON — VERSION FINALE V10
-
-Décompresser l'archive puis remplacer index.html, styles.css et script.js dans le dépôt GitHub.
-Conserver le dossier assets existant et fusionner les fichiers, sans supprimer les médias déjà présents.
-Les deux photos du Hero interview-event.jpg et lea-festival.jpg sont incluses dans assets/.
+Remplace index.html, styles.css et script.js à la racine du dépôt. Fusionne assets avec ton dossier existant : ne supprime aucun média déjà présent dans assets/media.
