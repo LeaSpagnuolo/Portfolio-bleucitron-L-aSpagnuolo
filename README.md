@@ -1,20 +1,19 @@
-# Portfolio Bleu Citron — V13
+# Portfolio Bleu Citron — V16
 
-Version basée sur la V12, avec corrections ciblées et direction artistique affinée selon le moodboard : bleu électrique, citron doux, étoiles nettes à cinq branches, trames imprimées et collages irréguliers.
+## Déploiement GitHub Pages
 
-## Médias
-- Les deux photos du Hero utilisent `assets/interview-event.jpeg` et `assets/lea-festival.jpeg` (chemins corrigés).
-- Les médias déjà présents dans ton dépôt GitHub restent dans `assets/media/` et ne doivent pas être supprimés.
-- Chant d’Éole est référencé sous `assets/media/chant-eole-01.jpeg` avec variantes de secours dans le script.
-- Les quatre photos des Ardentes, le logo The Roof, Dansaert et les autres médias gardent leurs noms existants.
+Remplacer `index.html`, `styles.css` et `script.js` à la racine du dépôt. Fusionner le dossier `assets` avec celui déjà présent sans supprimer les médias existants.
 
-## Déploiement
-Remplacer `index.html`, `styles.css`, `script.js`, puis fusionner le dossier `assets` avec celui déjà présent sur GitHub. Ne pas supprimer les fichiers médias existants.
+## Photos du Hero
 
+Les deux photos sont incluses et référencées exactement comme suit :
+- `assets/interview-event.jpeg`
+- `assets/lea-festival.jpeg`
 
-## Médias du Hero
-Les deux photos du Hero doivent être placées directement dans `assets/` avec ces noms exacts :
-- `interview-event.jpeg`
-- `lea-festival.jpeg`
+## Médias existants à conserver
 
-Les vidéos verticales démarrent automatiquement sans son (restriction d'autoplay des navigateurs). Les commandes du lecteur YouTube restent accessibles pour activer le son.
+Les photos de la galerie Les Ardentes, de Première partie, de Chant d’Éole et de Dansaert Athletics ne sont pas remplacées. Le code continue de chercher les médias dans `assets/media/` et `assets/`. Pour Chant d’Éole, plusieurs variantes courantes du nom `chant-eole-01` sont testées.
+
+## Vidéos et son
+
+Les Shorts démarrent automatiquement en muet, car les navigateurs bloquent la lecture automatique avec son. Les commandes YouTube sont maintenant activées afin de pouvoir activer le son directement dans le lecteur.

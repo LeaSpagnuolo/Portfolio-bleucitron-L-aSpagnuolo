@@ -54,7 +54,7 @@ let previousFocus = null;
 // Essaie plusieurs emplacements et variantes d'extension/casse pour les médias ajoutés sur GitHub.
 function mediaCandidates(filename) {
   const aliases = {
-    "chant-eole-01..jpeg": ["chant-eole-01.jpeg", "chant-eole-01.jpg", "chant-eole-01..jpg"],
+    "chant-eole-01.jpeg": ["chant-eole-01.jpeg", "chant-eole-01.jpg", "chant-eole.jpeg", "chant-eole.jpg", "chant-deole.jpeg", "chant-deole.jpg", "chant-d-eole.jpeg", "chant-d-eole.jpg", "chanteole.jpeg", "chanteole.jpg", "chant-eole-1.jpeg", "chant-eole-1.jpg"],
     "ardente-01.jpeg": ["ardentes-01.jpeg", "ardentes-01.jpg", "ardente-01.jpg", "ardentes-1.jpeg", "ardente-1.jpeg"],
     "ardentes-02.jpg": ["ardente-02.jpg", "ardentes-02.jpeg"],
     "ardentes-03.jpg": ["ardente-03.jpg", "ardentes-03.jpeg"],
@@ -142,12 +142,7 @@ function openProject(key) {
       }
       const fallback = document.createElement("div");
       fallback.className = "media-fallback";
-      if (key === "chanteole") {
-        // Pas de carte graphique de remplacement : conserver uniquement la vraie photo si elle existe.
-        img.remove();
-        return;
-      }
-      fallback.textContent = `VISUEL À AJOUTER · ${filename}`;
+      fallback.textContent = key === "chanteole" ? "PHOTO CHANT D’ÉOLE — VÉRIFIER LE NOM DU FICHIER DANS assets/media" : `VISUEL À AJOUTER · ${filename}`;
       fallback.setAttribute("role", "img");
       fallback.setAttribute("aria-label", `Fichier média manquant : ${filename}`);
       img.replaceWith(fallback);
@@ -245,8 +240,9 @@ document.addEventListener('keydown', (event) => { if (event.key === 'Escape') se
     if (!frame || frame.dataset.autoplayConfigured) return;
     frame.dataset.autoplayConfigured = "true";
     const id = frame.classList.contains("project-video-vertical-frame") ? "sPxFTwQtieg" : "OHnAiziEpOs";
-    frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=0&rel=0&enablejsapi=1`;
-    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&enablejsapi=1`;
+    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; web-share");
+    frame.style.pointerEvents = "auto";
   };
   document.querySelectorAll("iframe.hero-video-embed, iframe.project-video-vertical-frame").forEach(applyAutoplay);
   const observer = new MutationObserver(() => {

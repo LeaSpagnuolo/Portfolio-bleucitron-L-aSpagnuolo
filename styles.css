@@ -743,3 +743,45 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
  .modal-panel[data-project="chanteole"] .modal-gallery img{max-height:34vh!important}
  .music-tab{width:42px!important;max-width:42px!important;min-height:190px!important;padding:13px 9px!important}
 }
+
+/* V16 — derniers ajustements demandés pour la présentation. */
+/* Les deux photos Hero restent visibles au-dessus des décors, avec leurs vrais chemins JPEG. */
+.hero-visual .photo-secondary,
+.hero-visual .photo-tertiary{display:block!important;visibility:visible!important;opacity:1!important;z-index:6!important;overflow:hidden!important}
+.hero-visual .photo-secondary img,
+.hero-visual .photo-tertiary img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important}
+/* Les vidéos démarrent en muet (restriction navigateur), mais les commandes sont accessibles pour activer le son. */
+.hero-video-embed,
+.project-video-vertical-frame{pointer-events:auto!important}
+.hero-video-embed{position:relative!important;z-index:2!important}
+.video-label{pointer-events:none!important;z-index:3!important}
+/* Coulisses : aucune étiquette parasite, les flèches restent sous le titre sans chevaucher les mots. */
+.band-text-sticker{display:none!important}
+.band-title-wrap::after{content:"↶     ↷"!important;left:8px!important;bottom:-52px!important;top:auto!important;width:190px!important;font-size:clamp(28px,3vw,42px)!important;letter-spacing:.3em!important;transform:rotate(-7deg)!important}
+.coulisses-overline{margin:12px 0 0 8px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;clip-path:none!important;transform:none!important}
+.band-title-wrap{padding-bottom:54px!important}
+/* Ardentes : les quatre photos sont strictement au format portrait 4:5. */
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img,
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{aspect-ratio:4/5!important;width:100%!important;height:auto!important;min-height:0!important;object-fit:cover!important}
+@media(min-width:761px){
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,auto)!important;align-content:start!important}
+}
+/* Première partie : retrouver la composition de deux images verticales 9:16. */
+.terrain-gallery{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:clamp(12px,2vw,22px)!important;min-height:0!important;padding:16px 18px 0!important}
+.terrain-photo,.terrain-photo-one,.terrain-photo-two{width:min(39%,230px)!important;height:auto!important;aspect-ratio:9/16!important;flex:0 1 230px!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.terrain-photo img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:9/16!important;object-fit:cover!important}
+.terrain-photo figcaption{position:absolute!important;left:0!important;bottom:0!important;background:#f1e45c!important;color:#1538e8!important;padding:6px 8px!important}
+.terrain-gallery-sticker{grid-column:2!important;justify-self:start!important;align-self:start!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:-5px 0 0 18px!important;transform:rotate(-2deg)!important}
+/* Langues : petites étoiles pleines au lieu des points, placées entre les mots. */
+.languages{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px 11px!important;white-space:normal!important}
+.languages i{font-style:normal!important;color:#1538e8!important;font-size:14px!important;line-height:1!important;margin:0 2px!important}
+.languages i::before{content:"★"!important}
+.languages i{font-size:0!important}
+.languages i::before{font-size:14px!important}
+@media(max-width:760px){
+ .terrain-gallery{gap:10px!important;padding:12px 4px 0!important}
+ .terrain-photo,.terrain-photo-one,.terrain-photo-two{width:46%!important;flex-basis:46%!important}
+ .terrain-gallery-sticker{grid-column:1/-1!important;margin:4px 0 0 8px!important}
+ .band-title-wrap{padding-bottom:48px!important}
+ .band-title-wrap::after{bottom:-42px!important}
+}
