@@ -812,3 +812,26 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
  .terrain-photo,.terrain-photo-one,.terrain-photo-two{width:53%!important;flex-basis:53%!important;max-width:240px!important}
  .terrain-caption{font-size:9px!important;bottom:4px!important}
 }
+
+
+/* V18 — derniers détails demandés : flèches retirées, soulignement simple, étoile pleine, formats corrigés. */
+/* Coulisses : aucune flèche décorative ; soulignement dessiné sous PAS JUSTE SPECTATRICE. */
+.band-title-wrap::after{content:none!important;display:none!important}
+.band-title-wrap{padding-bottom:25px!important}
+.coulisses-overline{display:inline-block!important;position:relative!important;margin:14px 0 0 8px!important;padding:0 0 5px!important;background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important;clip-path:none!important;transform:none!important;text-decoration:none!important}
+.coulisses-overline::before{content:""!important;position:absolute!important;left:-1px!important;right:-3px!important;bottom:0!important;height:4px!important;background:var(--blue)!important;border-radius:0!important;transform:rotate(-1.3deg)!important}
+/* Coulisses : l'étoile en trame est remplacée par une étoile pleine classique à cinq branches. */
+.band-graphic-two{background:var(--blue)!important;background-image:none!important;opacity:.9!important;transform:rotate(12deg) scale(.82)!important}
+.band-graphic-two.star-citron{background:var(--acid)!important}
+/* Ardentes : grille avec gouttières visibles et quatre images portrait 4:5. */
+.modal-panel[data-project="ardentes"] .modal-gallery{grid-template-columns:minmax(145px,.58fr) minmax(0,1.42fr)!important;gap:14px!important;align-items:center!important}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:12px!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;align-content:center!important;align-items:center!important;justify-items:stretch!important;overflow:hidden!important}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:4/5!important;object-fit:cover!important;overflow:hidden!important}
+/* Onglet playlist : même citron doux que le fond de Mes essentiels. */
+.music-tab{background:var(--lime)!important;color:var(--blue)!important;border-color:var(--blue)!important}
+@media(max-width:760px){
+ .band-title-wrap{padding-bottom:20px!important}
+ .band-title-wrap::after{content:none!important;display:none!important}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:9px!important;height:auto!important}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{width:100%!important;height:auto!important;aspect-ratio:4/5!important}
+}
