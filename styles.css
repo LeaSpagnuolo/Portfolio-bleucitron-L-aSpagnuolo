@@ -372,3 +372,77 @@ body.music-open{overflow:hidden}
  .music-drawer{padding:52px 18px 24px}
  .music-drawer iframe{height:352px}
 }
+
+/* V8 — finitions finales ciblées, sans modifier les sections déjà validées. */
+/* Contact : redonner de l'ampleur à la dernière section et retirer l'étoile du bloc jaune. */
+.contact{min-height:clamp(680px,82vh,900px);padding-top:38px;padding-bottom:30px;display:flex;flex-direction:column;justify-content:space-between}
+.contact-wrap{flex:1;align-items:center;padding:clamp(76px,10vh,125px) 0;gap:8vw}
+.contact-card .contact-star,.contact-card .star-stamp{display:none!important}
+.contact-card{padding:clamp(28px,3vw,44px)!important}
+.contact footer{margin-top:auto}
+
+/* Mes essentiels : une grande étoile cinq branches vert citron, discrète, en arrière-plan. */
+.toolbox{isolation:isolate;overflow:hidden}
+.toolbox::before{content:"★"!important;position:absolute;z-index:0;pointer-events:none;right:5.5%;top:9%;width:auto;height:auto;background:none!important;color:#c8df00;font-family:Arial,sans-serif;font-size:clamp(150px,22vw,310px);line-height:1;opacity:.16;transform:rotate(13deg)}
+.toolbox::after{content:"✦"!important;left:auto;right:18%;bottom:13%;font-size:clamp(30px,5vw,62px);color:var(--blue);opacity:.2;transform:rotate(-12deg)}
+.toolbox>*{position:relative;z-index:1}
+.toolbox .skills-grid{position:relative;z-index:1;gap:clamp(18px,3vw,34px)}
+.toolbox .skills-grid>div{padding:18px 20px 20px;position:relative}
+.toolbox .skills-grid>div:nth-child(odd)::after{content:"✳";position:absolute;right:10px;top:8px;color:var(--blue);font-size:19px;opacity:.55}
+.toolbox .languages{padding-top:24px;letter-spacing:.08em}
+
+/* Coulisses : davantage de présence graphique et un sous-titre lisible. */
+.coulisses-overline{font-size:clamp(12px,1.15vw,16px)!important;padding:11px 16px!important;margin-top:18px!important;letter-spacing:.09em}
+.coulisses-spark-one{right:4%;top:-8%;font-size:clamp(62px,8vw,108px)!important;color:var(--blue);opacity:.85}
+.coulisses-spark-two{left:56%;bottom:-4%;font-size:clamp(42px,5vw,68px)!important;color:var(--acid);-webkit-text-stroke:1px var(--blue)}
+.band-title-wrap::before{content:"✦";position:absolute;left:-4%;top:38%;font-size:clamp(34px,5vw,66px);color:var(--blue);opacity:.65;transform:rotate(-14deg);pointer-events:none}
+.band-text::after{content:"✳";position:absolute;right:-25px;top:12%;font-size:44px;color:var(--acid);-webkit-text-stroke:1px var(--ink);transform:rotate(12deg);pointer-events:none}
+
+/* Hero : retirer le sticker SUR LE TERRAIN et transformer la note en sticker papier près des photos. */
+.hero-sticker-one{display:none!important}
+.vertical-note{writing-mode:horizontal-tb;transform:rotate(5deg);left:auto;right:1%;top:49%;z-index:8;white-space:normal;width:clamp(120px,14vw,175px);padding:11px 13px;background:#fffdf4;color:var(--blue);border:1px solid #222;box-shadow:3px 4px 0 rgba(15,20,45,.18);font:700 clamp(10px,.95vw,13px)/1.15 'DM Mono',monospace;letter-spacing:.06em;text-align:center}
+.hero-sticker-two{right:0;top:5%;font-size:clamp(48px,6vw,78px)}
+
+/* Fenêtres projet : s'adaptent aussi aux fenêtres de bureau non maximisées. */
+.modal-panel{max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+.modal-panel[data-project="ardentes"] .modal-gallery{grid-template-columns:minmax(145px,.58fr) minmax(0,1.42fr)!important;grid-template-rows:minmax(0,clamp(245px,39vh,350px))!important;height:auto!important;max-height:none!important;overflow:hidden!important}
+.modal-panel[data-project="ardentes"] .project-video-vertical{height:100%!important;max-height:100%;width:auto;aspect-ratio:9/16}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid{height:100%;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px!important}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{height:100%;aspect-ratio:4/5;object-fit:cover}
+.modal-panel[data-project="conception"] .modal-layout{display:flex!important;flex-direction:column!important;gap:12px!important;overflow:visible!important}
+.modal-panel[data-project="conception"] .modal-copy{width:100%;max-width:none;flex:none}
+.modal-panel[data-project="conception"] .modal-gallery{display:block!important;width:min(100%,850px);margin:0 auto;overflow:visible!important}
+.modal-panel[data-project="conception"] .project-video{width:100%;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;overflow:hidden}
+.modal-panel[data-project="conception"] .project-video iframe{position:absolute;inset:0;width:100%;height:100%}
+@media (max-height:760px) and (min-width:761px){
+ .modal-panel{padding:22px 28px;max-height:calc(100dvh - 28px)}
+ .modal-panel[data-project="ardentes"] .modal-gallery{grid-template-rows:minmax(0,32vh)!important}
+ .modal-panel[data-project="conception"] .project-video{max-width:min(760px,100%)}
+ .modal-panel[data-project="conception"] .modal-description{font-size:13px;line-height:1.4;margin-bottom:8px}
+}
+@media (min-width:761px) and (max-width:1100px){
+ .modal-panel{width:96vw;padding:24px}
+ .modal-panel[data-project="ardentes"] .modal-gallery{grid-template-columns:minmax(130px,.55fr) minmax(0,1.45fr)!important;grid-template-rows:minmax(0,34vh)!important}
+ .modal-panel[data-project="conception"] .modal-gallery{width:100%}
+ .modal-panel[data-project="conception"] .project-video{max-width:760px}
+}
+@media(max-width:760px){
+ .contact{min-height:0;padding-top:28px;padding-bottom:22px}
+ .contact-wrap{padding:58px 0 52px}
+ .toolbox::before{right:-2%;top:7%;font-size:170px;opacity:.12}
+ .coulisses-overline{font-size:12px!important}
+ .vertical-note{right:0;top:auto;bottom:-2%;width:145px;font-size:10px;padding:9px}
+ .hero-sticker-two{top:0;right:1%}
+ .band-text::after{right:-10px;font-size:32px}
+ .modal-panel[data-project="ardentes"] .modal-gallery{display:flex!important;flex-direction:column;height:auto!important;max-height:none!important;overflow:visible!important}
+ .modal-panel[data-project="ardentes"] .project-video-vertical{width:min(100%,220px);height:auto!important;aspect-ratio:9/16}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid{width:100%;height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+ .modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{height:auto;aspect-ratio:4/5}
+ .modal-panel[data-project="conception"] .project-video{width:100%;aspect-ratio:16/9!important}
+}
+
+/* Playlist : petit tiroir latéral, compact, avec le lecteur réellement utilisable. */
+.music-drawer{width:min(370px,88vw)!important;padding:48px 20px 22px!important}
+.music-drawer h2{font-size:clamp(31px,4.2vw,44px)!important;line-height:.92;margin:14px 0 18px!important}
+.music-drawer iframe{height:352px!important;min-height:352px!important}
+.music-close{position:absolute;top:12px;right:14px}
