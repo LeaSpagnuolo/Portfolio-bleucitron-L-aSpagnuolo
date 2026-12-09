@@ -835,3 +835,106 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
  .modal-panel[data-project="ardentes"] .ardentes-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:9px!important;height:auto!important}
  .modal-panel[data-project="ardentes"] .ardentes-photo-grid img,.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback{width:100%!important;height:auto!important;aspect-ratio:4/5!important}
 }
+
+
+/* V19 — correction effective du lecteur Hero : la vidéo doit être interactive. */
+.hero-visual .photo-video-hero { pointer-events:auto!important; }
+.hero-visual .photo-video-hero iframe.hero-video-embed {
+  display:block!important; position:relative!important; z-index:2!important;
+  width:100%!important; height:100%!important; border:0!important;
+  pointer-events:auto!important; opacity:1!important; visibility:visible!important;
+}
+.hero-visual .photo-video-hero .video-label { pointer-events:none!important; z-index:3!important; }
+.project-video-vertical-frame { pointer-events:auto!important; }
+
+/* V20 — corrections demandées après visionnage de l'enregistrement Safari. */
+/* Coulisses : aucune flèche ni ornement parasite sous le titre. */
+.band-title-wrap::before,
+.band-title-wrap::after,
+.band-title-wrap .coulisses-spark,
+.coulisses-spark-one,
+.coulisses-spark-two { display:none!important; content:none!important; }
+.coulisses-overline {
+  display:inline-block!important; position:relative!important;
+  margin:16px 0 0 8px!important; padding:0 0 7px!important;
+  background:transparent!important; color:var(--ink)!important;
+  border:0!important; box-shadow:none!important; transform:none!important;
+  text-decoration:none!important;
+}
+.coulisses-overline::before,
+.coulisses-overline::after {
+  content:none!important; display:none!important;
+}
+.coulisses-overline {
+  text-decoration:none!important;
+}
+.coulisses-overline::after {
+  content:""!important; display:block!important; position:absolute!important;
+  left:-2%!important; right:-3%!important; bottom:0!important; height:5px!important;
+  background:var(--blue)!important; z-index:-1!important;
+  clip-path:polygon(0 35%,18% 8%,39% 30%,62% 0,82% 24%,100% 14%,98% 75%,76% 65%,52% 92%,27% 68%,1% 100%)!important;
+  transform:rotate(-1.5deg)!important;
+}
+/* Ardentes : dimensions fixes proportionnelles 4:5, vraies gouttières visibles entre chaque photo. */
+.modal-panel[data-project="ardentes"] .modal-gallery {
+  display:grid!important;
+  grid-template-columns: minmax(150px, 190px) minmax(0, 330px)!important;
+  grid-template-rows: 400px!important;
+  justify-content:center!important; align-items:center!important;
+  column-gap:18px!important; row-gap:0!important;
+  width:100%!important; height:400px!important;
+  max-height:400px!important; overflow:visible!important;
+}
+.modal-panel[data-project="ardentes"] .project-video-vertical {
+  grid-column:1!important; grid-row:1!important;
+  width:100%!important; max-width:190px!important;
+  height:337px!important; aspect-ratio:9/16!important;
+  justify-self:center!important; align-self:center!important;
+  overflow:hidden!important;
+}
+.modal-panel[data-project="ardentes"] .project-video-vertical iframe {
+  display:block!important; width:100%!important; height:100%!important;
+}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid {
+  grid-column:2!important; grid-row:1!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  width:100%!important; height:400px!important;
+  min-width:0!important; min-height:0!important;
+  gap:14px!important; padding:0!important;
+  overflow:hidden!important; align-content:center!important;
+}
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid img,
+.modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback {
+  display:block!important; box-sizing:border-box!important;
+  width:100%!important; height:100%!important;
+  min-width:0!important; min-height:0!important; max-height:none!important;
+  aspect-ratio:4/5!important; object-fit:cover!important;
+  margin:0!important; padding:5px!important;
+  background:var(--paper)!important;
+  border:0!important; outline:0!important;
+}
+@media (max-width:760px) {
+  .modal-panel[data-project="ardentes"] .modal-gallery {
+    display:flex!important; flex-direction:column!important;
+    width:100%!important; height:auto!important; max-height:none!important;
+    gap:16px!important; overflow:visible!important;
+  }
+  .modal-panel[data-project="ardentes"] .project-video-vertical {
+    width:min(190px,70vw)!important; height:auto!important;
+    aspect-ratio:9/16!important; align-self:center!important;
+  }
+  .modal-panel[data-project="ardentes"] .project-video-vertical iframe {
+    width:100%!important; aspect-ratio:9/16!important; height:100%!important;
+  }
+  .modal-panel[data-project="ardentes"] .ardentes-photo-grid {
+    width:100%!important; height:auto!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,auto)!important; gap:12px!important;
+  }
+  .modal-panel[data-project="ardentes"] .ardentes-photo-grid img,
+  .modal-panel[data-project="ardentes"] .ardentes-photo-grid .media-fallback {
+    width:100%!important; height:auto!important; aspect-ratio:4/5!important;
+  }
+}

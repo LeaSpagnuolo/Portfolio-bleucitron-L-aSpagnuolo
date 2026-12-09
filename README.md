@@ -1,16 +1,12 @@
-# Portfolio Bleu Citron — V17
+# Portfolio Bleu Citron — V20
+
+Correctifs ciblés :
+- Vidéo Hero : YouTube Short `OHnAiziEpOs` (autoplay muet, commandes actives).
+- Vidéo Les Ardentes : conserve le Short `sPxFTwQtieg`.
+- Coulisses : suppression des flèches décoratives et soulignement simple de « PAS JUSTE SPECTATRICE ».
+- Les Ardentes : quatre visuels en 4:5 avec espaces visibles entre les images.
 
 ## Déploiement GitHub Pages
-Remplacer `index.html`, `styles.css` et `script.js` à la racine du dépôt. Fusionner le dossier `assets` avec le dossier existant sans supprimer les médias déjà présents.
+Remplacer `index.html`, `styles.css` et `script.js` à la racine du dépôt. Fusionner le dossier `assets` avec celui déjà présent sans supprimer les médias existants.
 
-## Photos Hero
-Le code référence les deux photos suivantes :
-- `assets/interview-event.jpeg`
-- `assets/lea-festival.jpeg`
-Le script essaie aussi `assets/media/` en secours. Les fichiers inclus dans cette archive sont les versions disponibles dans les sources du projet (petites images de prévisualisation).
-
-## Vidéos
-Les vidéos YouTube démarrent en lecture muette lorsque le navigateur autorise l'autoplay. Il faut activer le son avec les commandes du lecteur : les navigateurs bloquent l'autoplay sonore.
-
-## Médias des projets
-Les médias déjà présents dans le dépôt GitHub doivent être conservés lors de la fusion du dossier `assets`.
+L'autoplay est demandé en muet, car Safari et les autres navigateurs bloquent généralement la lecture automatique avec son. Les commandes du lecteur restent disponibles pour activer le son.

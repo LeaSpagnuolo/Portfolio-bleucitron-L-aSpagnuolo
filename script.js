@@ -233,22 +233,18 @@ musicTab?.addEventListener('click', () => setMusicDrawer(!musicDrawer.classList.
 musicClose?.addEventListener('click', () => setMusicDrawer(false));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMusicDrawer(false); });
 
-// Les vidéos démarrent automatiquement en lecture muette (règle navigateur).
-// Aucun clic ni survol n'est nécessaire pour lancer les vidéos.
-(function ensureMutedAutoplay() {
-  const applyAutoplay = (frame) => {
-    if (!frame || frame.dataset.autoplayConfigured) return;
-    frame.dataset.autoplayConfigured = "true";
-    const id = frame.classList.contains("project-video-vertical-frame") ? "sPxFTwQtieg" : "OHnAiziEpOs";
-    frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&enablejsapi=1`;
-    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; web-share");
-    frame.style.pointerEvents = "auto";
-  };
-  document.querySelectorAll("iframe.hero-video-embed, iframe.project-video-vertical-frame").forEach(applyAutoplay);
-  const observer = new MutationObserver(() => {
-    document.querySelectorAll("iframe.hero-video-embed, iframe.project-video-vertical-frame").forEach(applyAutoplay);
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+// Les deux vidéos ont des sources distinctes :
+// Hero = OHnAiziEpOs ; Ardentes = sPxFTwQtieg (déclarée dans projects.ardentes).
+// L'autoplay démarre muet pour respecter les règles des navigateurs ; les commandes restent actives.
+(function configureHeroVideo() {
+  const frame = document.querySelector("iframe.hero-video-embed");
+  if (!frame) return;
+  const id = "OHnAiziEpOs";
+  frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&enablejsapi=1&fs=1`;
+  frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; web-share; fullscreen");
+  frame.setAttribute("allowfullscreen", "");
+  frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  frame.style.pointerEvents = "auto";
 })();
 
 
