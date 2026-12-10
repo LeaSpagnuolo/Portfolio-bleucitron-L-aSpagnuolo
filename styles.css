@@ -1202,3 +1202,106 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
     font-size:76px!important;
   }
 }
+
+
+/* V25 — ajustements ciblés : numéros d'expérience sobres et collage Hero cohérent. */
+/* Numéros : on retire complètement la forme de sticker découpé. */
+.exp-number{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  min-width:54px!important;
+  width:auto!important;
+  height:auto!important;
+  padding:0!important;
+  margin:2px 0 0!important;
+  background:transparent!important;
+  color:var(--acid)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+  transform:none!important;
+  font:700 clamp(25px,3vw,38px)/.9 var(--sans)!important;
+  letter-spacing:-.09em!important;
+  text-shadow:2px 2px 0 var(--ink)!important;
+}
+.experience:nth-child(even) .exp-number,
+.experience:nth-child(odd) .exp-number{
+  transform:none!important;
+}
+@media(max-width:760px){
+  .experience{grid-template-columns:46px minmax(0,1fr) 20px!important}
+  .exp-number{min-width:40px!important;font-size:27px!important}
+}
+@media(max-width:480px){
+  .experience{grid-template-columns:40px minmax(0,1fr) 16px!important}
+  .exp-number{min-width:36px!important;font-size:24px!important}
+}
+/* Hero : les trois médias appartiennent au même collage, y compris le Reel. */
+.hero-visual .photo-main.photo-video-hero{
+  left:2%!important;
+  top:1%!important;
+  height:98%!important;
+  width:auto!important;
+  aspect-ratio:9/16!important;
+  transform:rotate(-3.2deg)!important;
+  border:8px solid var(--paper)!important;
+  outline:1.5px solid var(--ink)!important;
+  box-shadow:12px 13px 0 var(--blue)!important;
+  z-index:5!important;
+}
+.hero-visual .photo-main.photo-video-hero::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-11px!important;
+  border:2px solid var(--acid)!important;
+  transform:rotate(1.2deg)!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+}
+.hero-visual .photo-main.photo-video-hero .hero-video-embed{
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:9/16!important;
+  object-fit:cover!important;
+}
+.hero-visual .photo-secondary{
+  top:1%!important;
+  right:1%!important;
+  width:40%!important;
+  height:47%!important;
+  transform:rotate(4deg)!important;
+  box-shadow:8px 9px 0 var(--blue)!important;
+  z-index:4!important;
+}
+.hero-visual .photo-tertiary{
+  bottom:1%!important;
+  right:3%!important;
+  width:40%!important;
+  height:47%!important;
+  transform:rotate(-4deg)!important;
+  box-shadow:8px 9px 0 var(--blue)!important;
+  z-index:3!important;
+}
+.hero-visual .photo-secondary img,
+.hero-visual .photo-tertiary img{
+  aspect-ratio:4/5!important;
+  object-fit:cover!important;
+}
+@media(max-width:1100px){
+  .hero-visual .photo-main.photo-video-hero{
+    left:1%!important;height:94%!important;
+  }
+  .hero-visual .photo-secondary,.hero-visual .photo-tertiary{
+    width:39%!important;height:46%!important;
+  }
+}
+@media(max-width:760px){
+  .hero-visual .photo-main.photo-video-hero{
+    left:1%!important;top:2%!important;height:94%!important;
+  }
+  .hero-visual .photo-secondary,.hero-visual .photo-tertiary{
+    width:39%!important;height:45%!important;right:1%!important;
+  }
+}
