@@ -938,3 +938,19 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
     width:100%!important; height:auto!important; aspect-ratio:4/5!important;
   }
 }
+
+/* V21 — finitions demandées : Hero horizontal, photos moins carrées, Chant d'Éole. */
+/* Le cadre du lecteur est en 16:9, sans bordure décorative. */
+.hero-visual{height:clamp(470px,64vh,620px)!important;min-height:470px!important;max-width:760px!important}
+.hero-visual .photo-main.photo-video-hero{left:1%!important;top:27%!important;width:60%!important;height:auto!important;aspect-ratio:16/9!important;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;overflow:hidden!important;transform:none!important;background:transparent!important;z-index:3!important}
+.hero-visual .photo-main.photo-video-hero .hero-video-embed{display:block!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;border:0!important;outline:0!important;box-shadow:none!important;object-fit:cover!important;background:#1739e8!important}
+.hero-visual .photo-secondary,.hero-visual .photo-tertiary{width:29%!important;height:46%!important;aspect-ratio:4/5!important;right:3%!important;left:auto!important;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;overflow:hidden!important}
+.hero-visual .photo-secondary{top:2%!important;bottom:auto!important;transform:rotate(2deg)!important}
+.hero-visual .photo-tertiary{top:auto!important;bottom:2%!important;transform:rotate(-2deg)!important}
+.hero-visual .photo-secondary img,.hero-visual .photo-tertiary img{width:100%!important;height:100%!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important}
+@media(max-width:900px){.hero-visual{height:clamp(420px,58vh,540px)!important;min-height:420px!important}.hero-visual .photo-main.photo-video-hero{left:1%!important;top:31%!important;width:59%!important}.hero-visual .photo-secondary,.hero-visual .photo-tertiary{width:30%!important;height:45%!important;right:2%!important}}
+@media(max-width:760px){.hero-visual{height:430px!important;min-height:430px!important;max-width:560px!important}.hero-visual .photo-main.photo-video-hero{left:0!important;top:32%!important;width:61%!important}.hero-visual .photo-secondary,.hero-visual .photo-tertiary{width:29%!important;height:43%!important;right:1%!important}}
+/* Chant d'Éole : conserver et afficher le vrai média du dépôt, sous le texte et les tags. */
+.modal-panel[data-project="chanteole"] .modal-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+.modal-panel[data-project="chanteole"] .modal-gallery{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:1px!important;justify-content:center!important;align-items:center!important;overflow:visible!important}
+.modal-panel[data-project="chanteole"] .modal-gallery img{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,760px)!important;height:auto!important;max-height:42vh!important;aspect-ratio:16/9!important;object-fit:cover!important;border:0!important;box-shadow:none!important}

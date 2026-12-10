@@ -54,7 +54,7 @@ let previousFocus = null;
 // Essaie plusieurs emplacements et variantes d'extension/casse pour les médias ajoutés sur GitHub.
 function mediaCandidates(filename) {
   const aliases = {
-    "chant-eole-01.jpeg": ["chant-eole-01.jpeg", "chant-eole-01.jpg", "chant-eole.jpeg", "chant-eole.jpg", "chant-deole.jpeg", "chant-deole.jpg", "chant-d-eole.jpeg", "chant-d-eole.jpg", "chanteole.jpeg", "chanteole.jpg", "chant-eole-1.jpeg", "chant-eole-1.jpg"],
+    "chant-eole-01.jpeg": ["chant-eole-01.jpeg", "chant-eole-01.jpg", "chant-eole.jpeg", "chant-eole.jpg", "chant-deole.jpeg", "chant-deole.jpg", "chant-d-eole.jpeg", "chant-d-eole.jpg", "chanteole.jpeg", "chanteole.jpg", "chant-eole-1.jpeg", "chant-eole-1.jpg", "chant-eole-01.png", "chant-eole.png"],
     "ardente-01.jpeg": ["ardentes-01.jpeg", "ardentes-01.jpg", "ardente-01.jpg", "ardentes-1.jpeg", "ardente-1.jpeg"],
     "ardentes-02.jpg": ["ardente-02.jpg", "ardentes-02.jpeg"],
     "ardentes-03.jpg": ["ardente-03.jpg", "ardentes-03.jpeg"],
