@@ -1,12 +1,17 @@
-# Portfolio Bleu Citron — V20
+# Portfolio Bleu Citron — V23
 
-Correctifs ciblés :
-- Vidéo Hero : YouTube Short `OHnAiziEpOs` (autoplay muet, commandes actives).
-- Vidéo Les Ardentes : conserve le Short `sPxFTwQtieg`.
-- Coulisses : suppression des flèches décoratives et soulignement simple de « PAS JUSTE SPECTATRICE ».
-- Les Ardentes : quatre visuels en 4:5 avec espaces visibles entre les images.
+Correctifs conservés :
+- Vidéo Hero : YouTube Short `OHnAiziEpOs`, affiché au format vertical 9:16.
+- Les deux photos du Hero restent référencées dans `assets/` :
+  - `interview-event.jpeg`
+  - `lea-festival.jpeg`
+- Chant d’Éole : photo et galerie retirées de la fiche ; le texte et les tags restent.
+- Les autres sections et médias ne sont pas modifiés.
 
 ## Déploiement GitHub Pages
-Remplacer `index.html`, `styles.css` et `script.js` à la racine du dépôt. Fusionner le dossier `assets` avec celui déjà présent sans supprimer les médias existants.
+Remplacer uniquement `index.html`, `styles.css` et `script.js` à la racine du dépôt.
+Conserver le dossier `assets` déjà présent : ne pas le supprimer ni le remplacer.
 
-L'autoplay est demandé en muet, car Safari et les autres navigateurs bloquent généralement la lecture automatique avec son. Les commandes du lecteur restent disponibles pour activer le son.
+L’autoplay de la vidéo est demandé en muet, car Safari et les autres navigateurs
+bloquent généralement la lecture automatique avec son. Les commandes du lecteur
+restent disponibles pour activer le son.
