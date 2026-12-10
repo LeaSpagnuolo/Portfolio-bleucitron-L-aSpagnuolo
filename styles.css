@@ -954,3 +954,52 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
 .modal-panel[data-project="chanteole"] .modal-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
 .modal-panel[data-project="chanteole"] .modal-gallery{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:1px!important;justify-content:center!important;align-items:center!important;overflow:visible!important}
 .modal-panel[data-project="chanteole"] .modal-gallery img{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,760px)!important;height:auto!important;max-height:42vh!important;aspect-ratio:16/9!important;object-fit:cover!important;border:0!important;box-shadow:none!important}
+
+
+/* V22 — demande utilisateur : vidéo Hero verticale 9:16 et retrait du visuel Chant d'Éole. */
+.hero-visual .photo-main.photo-video-hero{
+  left:4%!important;
+  top:9%!important;
+  width:auto!important;
+  height:82%!important;
+  aspect-ratio:9/16!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  transform:none!important;
+  background:transparent!important;
+  z-index:6!important;
+}
+.hero-visual .photo-main.photo-video-hero .hero-video-embed{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:9/16!important;
+  object-fit:cover!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+/* Les deux photos restent distinctes à droite du lecteur vertical. */
+.hero-visual .photo-secondary,
+.hero-visual .photo-tertiary{
+  width:29%!important;
+  height:46%!important;
+  aspect-ratio:4/5!important;
+  right:3%!important;
+  left:auto!important;
+}
+@media(max-width:900px){
+  .hero-visual .photo-main.photo-video-hero{left:2%!important;top:10%!important;height:80%!important;width:auto!important}
+}
+@media(max-width:760px){
+  .hero-visual{height:470px!important;min-height:470px!important}
+  .hero-visual .photo-main.photo-video-hero{left:1%!important;top:12%!important;height:76%!important;width:auto!important}
+  .hero-visual .photo-secondary,.hero-visual .photo-tertiary{width:29%!important;height:43%!important;right:1%!important}
+}
+/* Chant d'Éole conserve sa fiche texte et ses tags, sans galerie ni placeholder photo. */
+.modal-panel[data-project="chanteole"] .modal-gallery,
+.modal-panel[data-project="chanteole"] .modal-footnote{display:none!important}

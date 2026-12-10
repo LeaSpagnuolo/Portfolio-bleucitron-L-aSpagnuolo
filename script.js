@@ -28,7 +28,7 @@ const projects = {
     role: "ÉQUIPE ÉVÉNEMENTIELLE · QUÉVY · 2025 — EN COURS",
     description: "Plus d’un an d’expérience au contact du public dans un domaine viticole belge. Accueil, service et attention portée à l’expérience visiteurs lors d’événements et de moments de réception.",
     tags: ["Accueil", "Hospitality", "Expérience public", "Événementiel"],
-    images: ["chant-eole-01.jpeg"]
+    images: []
   },
   dansaert: {
     title: "DANSAERT ATHLETICS",
