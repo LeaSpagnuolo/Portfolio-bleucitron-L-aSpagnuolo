@@ -1003,3 +1003,202 @@ body.music-open .music-tab{right:min(385px,calc(100vw - 54px))!important}
 /* Chant d'Éole conserve sa fiche texte et ses tags, sans galerie ni placeholder photo. */
 .modal-panel[data-project="chanteole"] .modal-gallery,
 .modal-panel[data-project="chanteole"] .modal-footnote{display:none!important}
+
+
+/* V24 — Hero uniquement : composition éditoriale plus forte, trois médias agrandis. */
+.hero-grid{
+  grid-template-columns:minmax(0, .92fr) minmax(560px, 1.08fr)!important;
+  gap:clamp(22px,3vw,54px)!important;
+  align-items:center!important;
+}
+.hero-visual{
+  width:100%!important;
+  max-width:680px!important;
+  height:clamp(570px, min(76vh, 690px), 690px)!important;
+  min-height:570px!important;
+  justify-self:end!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+}
+/* Grand cadre graphique décalé derrière le collage. */
+.hero-visual::before{
+  content:""!important;
+  position:absolute!important;
+  inset:3.5% 1.5% 2.5% 5%!important;
+  background:var(--acid)!important;
+  border:2px solid var(--ink)!important;
+  transform:rotate(2.2deg)!important;
+  z-index:-1!important;
+  box-shadow:10px 10px 0 var(--ink)!important;
+}
+/* Étoile pleine et repère éditorial, hors des zones photo. */
+.hero-visual::after{
+  content:"★"!important;
+  position:absolute!important;
+  right:-2.5%!important;
+  top:-5%!important;
+  color:var(--citron-doux)!important;
+  font:clamp(74px,9vw,126px)/1 var(--sans)!important;
+  transform:rotate(13deg)!important;
+  z-index:8!important;
+  pointer-events:none!important;
+  text-shadow:3px 3px 0 var(--ink)!important;
+}
+/* Vidéo verticale dominante à gauche. */
+.hero-visual .photo-main.photo-video-hero{
+  left:1%!important;
+  top:0!important;
+  width:auto!important;
+  height:100%!important;
+  aspect-ratio:9/16!important;
+  padding:0!important;
+  margin:0!important;
+  border:7px solid var(--paper)!important;
+  outline:1.5px solid var(--ink)!important;
+  box-shadow:9px 10px 0 var(--blue)!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  transform:rotate(-1.5deg)!important;
+  background:#111!important;
+  z-index:4!important;
+}
+.hero-visual .photo-main.photo-video-hero .hero-video-embed{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:9/16!important;
+  object-fit:cover!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+/* Deux photos 4:5 agrandies, empilées avec une vraie gouttière. */
+.hero-visual .photo-secondary,
+.hero-visual .photo-tertiary{
+  left:auto!important;
+  right:2%!important;
+  width:39%!important;
+  height:48.2%!important;
+  aspect-ratio:4/5!important;
+  box-sizing:border-box!important;
+  padding:7px!important;
+  margin:0!important;
+  background:var(--paper)!important;
+  border:1.5px solid var(--ink)!important;
+  outline:0!important;
+  box-shadow:7px 8px 0 var(--blue)!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+}
+.hero-visual .photo-secondary{
+  top:0.5%!important;
+  bottom:auto!important;
+  transform:rotate(2.5deg)!important;
+  z-index:3!important;
+}
+.hero-visual .photo-tertiary{
+  top:auto!important;
+  bottom:0.5%!important;
+  transform:rotate(-2.2deg)!important;
+  z-index:3!important;
+}
+.hero-visual .photo-secondary img,
+.hero-visual .photo-tertiary img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:4/5!important;
+  object-fit:cover!important;
+}
+/* Repères façon planche contact / affiche de festival. */
+.hero-visual .photo-secondary::after,
+.hero-visual .photo-tertiary::after{
+  content:""!important;
+  position:absolute!important;
+  left:9px!important;
+  bottom:9px!important;
+  width:34px!important;
+  height:5px!important;
+  background:var(--acid)!important;
+  box-shadow:0 0 0 1px var(--ink)!important;
+  pointer-events:none!important;
+}
+.hero-visual .photo-secondary::before,
+.hero-visual .photo-tertiary::before{
+  content:""!important;
+  position:absolute!important;
+  top:10px!important;
+  right:10px!important;
+  width:10px!important;
+  height:10px!important;
+  background:var(--acid)!important;
+  border:1px solid var(--ink)!important;
+  border-radius:50%!important;
+  z-index:2!important;
+}
+.hero-visual .video-label{
+  left:12px!important;
+  bottom:12px!important;
+  z-index:5!important;
+  padding:8px 10px!important;
+  font-size:9px!important;
+  transform:rotate(-2deg)!important;
+}
+/* La note verticale reste visible mais ne passe pas sur les médias. */
+.hero-visual .vertical-note{
+  left:-3.5%!important;
+  top:48%!important;
+  z-index:7!important;
+}
+/* Tablette : garder la composition en collage sans écraser les trois médias. */
+@media(max-width:1100px){
+  .hero-grid{
+    grid-template-columns:minmax(0,.88fr) minmax(470px,1.12fr)!important;
+    gap:22px!important;
+  }
+  .hero-visual{
+    height:clamp(520px,68vh,620px)!important;
+    min-height:520px!important;
+  }
+  .hero-visual .photo-secondary,
+  .hero-visual .photo-tertiary{
+    width:38%!important;
+    height:47.5%!important;
+    right:2%!important;
+  }
+}
+/* Mobile : la composition devient une grande planche média lisible, sans chevauchement. */
+@media(max-width:760px){
+  .hero-grid{
+    grid-template-columns:1fr!important;
+    gap:22px!important;
+  }
+  .hero-visual{
+    width:min(100%,560px)!important;
+    max-width:560px!important;
+    height:clamp(490px,125vw,620px)!important;
+    min-height:490px!important;
+    justify-self:center!important;
+    margin:8px auto 24px!important;
+  }
+  .hero-visual .photo-main.photo-video-hero{
+    left:1%!important;
+    top:0!important;
+    height:100%!important;
+    width:auto!important;
+    aspect-ratio:9/16!important;
+  }
+  .hero-visual .photo-secondary,
+  .hero-visual .photo-tertiary{
+    width:39%!important;
+    height:47%!important;
+    right:1%!important;
+  }
+  .hero-visual .vertical-note{display:none!important}
+  .hero-visual::after{
+    right:-1%!important;
+    top:-4%!important;
+    font-size:76px!important;
+  }
+}
