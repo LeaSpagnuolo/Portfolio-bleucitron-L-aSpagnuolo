@@ -15,3 +15,9 @@ Conserver le dossier `assets` déjà présent : ne pas le supprimer ni le rempla
 L’autoplay de la vidéo est demandé en muet, car Safari et les autres navigateurs
 bloquent généralement la lecture automatique avec son. Les commandes du lecteur
 restent disponibles pour activer le son.
+
+
+## CV et liens de contact
+- Le CV téléchargeable est placé dans `assets/CV_Lea_Spagnuolo.pdf`.
+- Le lien LinkedIn du site pointe vers le profil fourni.
+- Pour mettre à jour le CV, remplacer ce PDF en conservant exactement ce nom et ce chemin.
